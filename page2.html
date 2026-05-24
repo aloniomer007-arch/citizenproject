@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>נתונים וממצאי סקר | פרויקט אזרחות</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #050a14;
+        }
+
+        .dashboard-hero {
+            min-height: 55vh;
+            background:
+                linear-gradient(135deg, rgba(13,110,253,0.18), rgba(220,53,69,0.08)),
+                radial-gradient(circle at 30% 50%, rgba(13,110,253,0.2), transparent 60%);
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .dashboard-hero h1 {
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            background: linear-gradient(135deg, #fff, #4dabf7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+        }
+
+        .source-note {
+            background: rgba(13,110,253,0.08);
+            border-right: 4px solid #4dabf7;
+            padding: 1.3rem 1.8rem;
+            border-radius: 0 12px 12px 0;
+            color: #b8d4ff;
+            margin: 3rem 0;
+            line-height: 1.7;
+        }
+
+        .source-note i {
+            color: #4dabf7;
+            margin-left: 0.5rem;
+        }
+
+        /* Survey findings grid */
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-top: 3rem;
+        }
+
+        .finding-card {
+            background: linear-gradient(135deg, #0f1419, #0a0f14);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 18px;
+            padding: 2.2rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .finding-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #dc3545, #ff6b6b);
+        }
+
+        .finding-card.support::before {
+            background: linear-gradient(180deg, #28a745, #4dd07a);
+        }
+
+        .finding-card.warning::before {
+            background: linear-gradient(180deg, #ffc107, #ffda6b);
+        }
+
+        .finding-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(220,53,69,0.4);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .finding-card.support:hover {
+            border-color: rgba(40,167,69,0.4);
+        }
+
+        .finding-card.warning:hover {
+            border-color: rgba(255,193,7,0.4);
+        }
+
+        .finding-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .finding-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .finding-card.support .finding-icon {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .finding-card.warning .finding-icon {
+            background: linear-gradient(135deg, #ffc107, #d39e00);
+        }
+
+        .finding-percent {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b6b, #dc3545);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .finding-card.support .finding-percent {
+            background: linear-gradient(135deg, #4dd07a, #28a745);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .finding-card.warning .finding-percent {
+            background: linear-gradient(135deg, #ffda6b, #ffc107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .finding-title {
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .finding-desc {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .finding-meter {
+            background: rgba(255,255,255,0.05);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .finding-meter-fill {
+            height: 100%;
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(90deg, #dc3545, #ff6b6b);
+            position: relative;
+        }
+
+        .finding-card.support .finding-meter-fill {
+            background: linear-gradient(90deg, #28a745, #4dd07a);
+        }
+
+        .finding-card.warning .finding-meter-fill {
+            background: linear-gradient(90deg, #ffc107, #ffda6b);
+        }
+
+        .finding-meter-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .finding-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            color: #888;
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        /* Survey overview */
+        .survey-overview {
+            background: linear-gradient(135deg, #0a0f1a, #050a14);
+            padding: 5rem 2rem;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .overview-text h3 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .overview-text p {
+            color: #b8d4ff;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .overview-list {
+            list-style: none;
+        }
+
+        .overview-list li {
+            color: #ccc;
+            margin-bottom: 0.8rem;
+            padding-right: 1.5rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .overview-list li::before {
+            content: '\f0a8';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #4dabf7;
+            position: absolute;
+            right: 0;
+        }
+
+        .overview-visual {
+            background: linear-gradient(135deg, #0f1419, #0a0f14);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid rgba(77,171,247,0.2);
+        }
+
+        .overview-visual i {
+            font-size: 6rem;
+            background: linear-gradient(135deg, #4dabf7, #0d6efd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .overview-visual h4 {
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .overview-visual p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Summary section */
+        .summary-section {
+            background: linear-gradient(135deg, #050a14, #000000);
+            padding: 5rem 2rem;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .summary-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(77,171,247,0.3);
+            background: rgba(77,171,247,0.04);
+        }
+
+        .summary-icon {
+            font-size: 2.5rem;
+            color: #4dabf7;
+            margin-bottom: 1rem;
+        }
+
+        .summary-card h4 {
+            color: #fff;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-card p {
+            color: #aaa;
+            font-size: 0.93rem;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .overview-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-halved logo-icon"></i>
+                <span>פרויקט אזרחות</span>
+            </a>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> בית</a></li>
+                <li><a href="page1.html"><i class="fas fa-newspaper"></i> חדשות</a></li>
+                <li><a href="page2.html" class="active"><i class="fas fa-chart-line"></i> נתונים</a></li>
+                <li><a href="page3.html"><i class="fas fa-search"></i> גורמים</a></li>
+                <li><a href="page4.html"><i class="fas fa-landmark"></i> תוכנית</a></li>
+                <li><a href="page5.html"><i class="fas fa-user-shield"></i> השפעה</a></li>
+                <li><a href="page7.html"><i class="fas fa-cubes"></i> סימולציה</a></li>
+                <li><a href="page6.html"><i class="fas fa-robot"></i> AI עוזר</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="dashboard-hero">
+        <div class="container">
+            <span class="news-category" style="background: #0d6efd;"><i class="fas fa-chart-pie"></i> נתוני סקר</span>
+            <h1 style="margin-top: 1rem;">ממצאי הסקר</h1>
+            <p style="font-size: 1.2rem; color: #b8d4ff; max-width: 800px; line-height: 1.7;">
+                ממצאי הסקר שנערך במסגרת פרויקט המחקר - נתונים אמיתיים בלבד, ללא הערכות או תוספות.
+                המידע מציג את ההסכמה החזקה של המשיבים לטענות שונות הקשורות לאלימות בחברה הערבית.
+            </p>
+        </div>
+    </section>
+
+    <!-- Source note -->
+    <section class="section">
+        <div class="container">
+            <div class="source-note fade-in">
+                <i class="fas fa-circle-info"></i>
+                <strong>הערה מתודולוגית:</strong>
+                כל הנתונים המוצגים בעמוד זה מקורם בסקר שנערך במסגרת עבודת המחקר. הנתונים מייצגים את שיעור המשיבים שהביעו "הסכמה חזקה" לכל טענה. נתונים שאינם מופיעים בסקר אינם מוצגים כאן, ובמקומם משמשים ניסוחים כלליים מתוך סקירת הספרות.
+            </div>
+        </div>
+    </section>
+
+    <!-- Survey Findings -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">ממצאי הסקר המרכזיים</h2>
+            <p class="section-subtitle fade-in">שש טענות מרכזיות והסכמת המשיבים החזקה לכל אחת מהן</p>
+
+            <div class="findings-grid">
+                <!-- Finding 1 -->
+                <div class="finding-card fade-in">
+                    <div class="finding-header">
+                        <div class="finding-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                        <div class="finding-percent">55.6%</div>
+                    </div>
+                    <h3 class="finding-title">האלימות בחברה הערבית היא בעיה חמורה</h3>
+                    <p class="finding-desc">הביעו הסכמה חזקה לכך שהאלימות בחברה הערבית מהווה בעיה חמורה.</p>
+                    <div class="finding-meter">
+                        <div class="finding-meter-fill" data-width="55.6"></div>
+                    </div>
+                    <span class="finding-tag">הסכמה חזקה</span>
+                </div>
+
+                <!-- Finding 2 -->
+                <div class="finding-card warning fade-in">
+                    <div class="finding-header">
+                        <div class="finding-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                        <div class="finding-percent">58.3%</div>
+                    </div>
+                    <h3 class="finding-title">האלימות נמצאת במגמת עלייה</h3>
+                    <p class="finding-desc">הביעו הסכמה חזקה לכך שהאלימות בחברה הערבית נמצאת במגמת עלייה.</p>
+                    <div class="finding-meter">
+                        <div class="finding-meter-fill" data-width="58.3"></div>
+                    </div>
+                    <span class="finding-tag">הסכמה חזקה</span>
+                </div>
+
+                <!-- Finding 3 -->
+                <div class="finding-card support fade-in">
+                    <div class="finding-header">
+                        <div class="finding-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <div class="finding-percent">55.6%</div>
+                    </div>
+                    <h3 class="finding-title">תמיכה בהשקעה חברתית וכלכלית</h3>
+                    <p class="finding-desc">הביעו תמיכה בהשקעה חברתית וכלכלית כפתרון להתמודדות עם האלימות.</p>
+                    <div class="finding-meter">
+                        <div class="finding-meter-fill" data-width="55.6"></div>
+                    </div>
+                    <span class="finding-tag">תמיכה בפתרון</span>
+                </div>
+
+                <!-- Finding 4 -->
+                <div class="finding-card fade-in">
+                    <div class="finding-header">
+                        <div class="finding-icon"><i class="fas fa-users"></i></div>
+                        <div class="finding-percent">50%</div>
+                    </div>
+                    <h3 class="finding-title">סכסוכים משפחתיים תורמים לאלימות</h3>
+                    <p class="finding-desc">הביעו הסכמה חזקה לכך שסכסוכים משפחתיים תורמים להחרפת האלימות.</p>
+                    <div class="finding-meter">
+                        <div class="finding-meter-fill" data-width="50"></div>
+                    </div>
+                    <span class="finding-tag">הסכמה חזקה</span>
+                </div>
+
+                <!-- Finding 5 -->
+                <div class="finding-card fade-in">
+                    <div class="finding-header">
+                        <div class="finding-icon"><i class="fas fa-handshake-slash"></i></div>
+                        <div class="finding-percent">50%</div>
+                    </div>
+                    <h3 class="finding-title">חוסר אמון בין הציבור למשטרה</h3>
+                    <p class="finding-desc">הביעו הסכמה חזקה לכך שקיים חוסר אמון בין הציבור הערבי למשטרה.</p>
+                    <div class="finding-meter">
+                        <div class="finding-meter-fill" data-width="50"></div>
+                    </div>
+                    <span class="finding-tag">הסכמה חזקה</span>
+                </div>
+
+                <!-- Finding 6 -->
+                <div class="finding-card warning fade-in">
+                    <div class="finding-header">
+                        <div class="finding-icon"><i class="fas fa-eye-slash"></i></div>
+                        <div class="finding-percent">58.3%</div>
+                    </div>
+                    <h3 class="finding-title">פחד מהגעה לאזורים עם פשיעה גבוהה</h3>
+                    <p class="finding-desc">הביעו פחד מהגעה לאזורים עם רמת פשיעה גבוהה.</p>
+                    <div class="finding-meter">
+                        <div class="finding-meter-fill" data-width="58.3"></div>
+                    </div>
+                    <span class="finding-tag">תחושת חוסר ביטחון</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Survey Overview -->
+    <section class="survey-overview">
+        <div class="container">
+            <h2 class="section-title fade-in" style="background: linear-gradient(135deg, #fff, #4dabf7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                סקירה כללית של הממצאים
+            </h2>
+            <p class="section-subtitle fade-in" style="color: #b8d4ff;">תמונה מסכמת של מסקנות הסקר</p>
+
+            <div class="overview-grid">
+                <div class="overview-text fade-in">
+                    <h3>מה אומר הציבור?</h3>
+                    <p>
+                        ממצאי הסקר מצביעים על מודעות ציבורית רחבה למשבר האלימות בחברה הערבית.
+                        רוב המשיבים רואים בכך בעיה חמורה ומזהים את מגמת העלייה.
+                    </p>
+                    <ul class="overview-list">
+                        <li>רוב המשיבים מזהים את הבעיה כחמורה</li>
+                        <li>קיימת הכרה במגמת עלייה באלימות</li>
+                        <li>נמצאה תמיכה רחבה בפתרון של השקעה חברתית-כלכלית</li>
+                        <li>סכסוכים משפחתיים נתפסים כגורם תורם</li>
+                        <li>חוסר אמון בין הציבור למשטרה הוא ממצא בולט</li>
+                        <li>קיימת תחושת חוסר ביטחון באזורים מסוימים</li>
+                    </ul>
+                </div>
+                <div class="overview-visual fade-in">
+                    <i class="fas fa-poll"></i>
+                    <h4>הסקר משקף הכרה ציבורית</h4>
+                    <p>הציבור מודע למצב, מזהה את הגורמים, ותומך בפתרון חברתי-כלכלי.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-section">
+        <div class="container">
+            <h2 class="section-title fade-in" style="background: linear-gradient(135deg, #fff, #4dabf7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                מסקנות מתוך הסקר
+            </h2>
+            <p class="section-subtitle fade-in" style="color: #b8d4ff;">ארבע מסקנות מרכזיות העולות מהממצאים</p>
+
+            <div class="summary-cards">
+                <div class="summary-card fade-in">
+                    <div class="summary-icon"><i class="fas fa-bullseye"></i></div>
+                    <h4>הכרה במשבר</h4>
+                    <p>מהממצאים עולה כי קיימת הכרה ציבורית רחבה במשבר ובחומרתו.</p>
+                </div>
+
+                <div class="summary-card fade-in">
+                    <div class="summary-icon"><i class="fas fa-handshake"></i></div>
+                    <h4>תמיכה בפתרון חברתי</h4>
+                    <p>נמצאה תמיכה רחבה בפתרון של השקעה חברתית וכלכלית בחברה הערבית.</p>
+                </div>
+
+                <div class="summary-card fade-in">
+                    <div class="summary-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h4>תחושת חוסר ביטחון</h4>
+                    <p>חלק גדול מהמשיבים מביעים פחד מאזורים בעלי רמת פשיעה גבוהה.</p>
+                </div>
+
+                <div class="summary-card fade-in">
+                    <div class="summary-icon"><i class="fas fa-comments"></i></div>
+                    <h4>צורך בבניית אמון</h4>
+                    <p>הממצאים מצביעים על צורך משמעותי בבניית אמון בין הציבור למשטרה.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>פרויקט אזרחות</h4>
+                <p>פרויקט מחקרי הבוחן את האלימות והפשיעה בחברה הערבית בישראל.</p>
+            </div>
+            <div class="footer-col">
+                <h4>קישורים</h4>
+                <a href="index.html">דף הבית</a>
+                <a href="page1.html">כתבות ומקורות</a>
+                <a href="page3.html">גורמים לבעיה</a>
+                <a href="page4.html">תוכנית הפתרון</a>
+            </div>
+            <div class="footer-col">
+                <h4>מקור הנתונים</h4>
+                <a href="#">סקר עבודת המחקר</a>
+                <a href="page1.html">מקורות מחקריים</a>
+            </div>
+            <div class="footer-col">
+                <h4>הצהרה</h4>
+                <p>כל הנתונים מבוססים על סקר העבודה בלבד.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 פרויקט אזרחות | כל הזכויות שמורות</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Animate progress meters
+        const meterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.finding-meter-fill');
+                    if (fill && !fill.classList.contains('done')) {
+                        fill.classList.add('done');
+                        setTimeout(() => {
+                            fill.style.width = fill.getAttribute('data-width') + '%';
+                        }, 200);
+                    }
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.finding-card').forEach(card => meterObserver.observe(card));
+    </script>
+</body>
+</html>

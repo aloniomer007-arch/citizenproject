@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אלימות בחברה הערבית | פרויקט אזרחות</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero-home {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            background:
+                radial-gradient(circle at 30% 40%, rgba(220,53,69,0.2), transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(13,110,253,0.15), transparent 50%),
+                #0a0a0a;
+            overflow: hidden;
+        }
+
+        .hero-home::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 70%);
+        }
+
+        .floating-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(220, 53, 69, 0.5);
+            filter: blur(40px);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-dot:nth-child(1) {
+            width: 300px; height: 300px;
+            top: 10%; right: 10%;
+        }
+
+        .floating-dot:nth-child(2) {
+            width: 250px; height: 250px;
+            bottom: 20%; left: 15%;
+            animation-delay: 2s;
+            background: rgba(13, 110, 253, 0.3);
+        }
+
+        .floating-dot:nth-child(3) {
+            width: 200px; height: 200px;
+            top: 50%; left: 50%;
+            animation-delay: 4s;
+            background: rgba(220, 53, 69, 0.3);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.95); }
+        }
+
+        .hero-home h1 {
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #dc3545 50%, #fff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            animation: shine 4s linear infinite, fadeInUp 1s ease;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero-home .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            color: #ccc;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-home .description {
+            font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+            color: #999;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #888;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 10px); }
+        }
+
+        /* Pages Grid */
+        .pages-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #0a0a0a, #0f0f0f);
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+
+        .page-card {
+            background: linear-gradient(135deg, #1a1a1a, #151515);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            display: block;
+        }
+
+        .page-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(220, 53, 69, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .page-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(220, 53, 69, 0.6);
+            box-shadow: 0 25px 50px rgba(220, 53, 69, 0.2);
+        }
+
+        .page-card:hover::before {
+            opacity: 1;
+        }
+
+        .page-card-header {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-card:nth-child(1) .page-card-header { background: linear-gradient(135deg, #8b0000, #1a0000); }
+        .page-card:nth-child(2) .page-card-header { background: linear-gradient(135deg, #1e3c72, #0a0a2a); }
+        .page-card:nth-child(3) .page-card-header { background: linear-gradient(135deg, #4a0000, #1a1a1a); }
+        .page-card:nth-child(4) .page-card-header { background: linear-gradient(135deg, #003366, #001a33); }
+        .page-card:nth-child(5) .page-card-header { background: linear-gradient(135deg, #4a2c2a, #2a1a18); }
+        .page-card:nth-child(6) .page-card-header { background: linear-gradient(135deg, #1a1a3a, #0a0a1a); }
+
+        .page-card-header i {
+            color: rgba(255, 255, 255, 0.8);
+            transition: transform 0.4s;
+        }
+
+        .page-card:hover .page-card-header i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .page-number {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .page-card-body {
+            padding: 2rem;
+        }
+
+        .page-card-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            color: #fff;
+        }
+
+        .page-card-desc {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-card-cta {
+            color: #dc3545;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .page-card:hover .page-card-cta {
+            gap: 1rem;
+        }
+
+        /* Project info section */
+        .info-section {
+            padding: 5rem 2rem;
+            background: #050505;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(220, 53, 69, 0.3);
+        }
+
+        .info-item h3 {
+            color: #fff;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .info-item p {
+            color: #999;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-halved logo-icon"></i>
+                <span>פרויקט אזרחות</span>
+            </a>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> בית</a></li>
+                <li><a href="page1.html"><i class="fas fa-newspaper"></i> חדשות</a></li>
+                <li><a href="page2.html"><i class="fas fa-chart-line"></i> נתונים</a></li>
+                <li><a href="page3.html"><i class="fas fa-search"></i> גורמים</a></li>
+                <li><a href="page4.html"><i class="fas fa-landmark"></i> תוכנית</a></li>
+                <li><a href="page5.html"><i class="fas fa-user-shield"></i> השפעה</a></li>
+                <li><a href="page7.html"><i class="fas fa-cubes"></i> סימולציה</a></li>
+                <li><a href="page6.html"><i class="fas fa-robot"></i> AI עוזר</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-home">
+        <div class="floating-dot"></div>
+        <div class="floating-dot"></div>
+        <div class="floating-dot"></div>
+
+        <div class="hero-content">
+            <h1>האלימות בחברה הערבית</h1>
+            <p class="subtitle">פרויקט אזרחות - מחקר, ניתוח והצעת פתרון</p>
+            <p class="description">
+                פרויקט מחקרי הבוחן את האלימות והפשיעה בחברה הערבית בישראל - מבוסס על סקירת ספרות,
+                מקורות מחקר וממצאי סקר. המטרה: להבין את הגורמים ולהציע פתרון חברתי-כלכלי.
+            </p>
+            <div class="hero-buttons">
+                <a href="#pages" class="btn btn-primary">
+                    <i class="fas fa-arrow-down"></i> חקור את הפרויקט
+                </a>
+                <a href="page6.html" class="btn btn-outline">
+                    <i class="fas fa-robot"></i> שאל את ה-AI
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down fa-2x"></i>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="section" style="background: #0f0f0f;">
+        <div class="container">
+            <div class="stats">
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-counter="7" data-suffix="">0</span>
+                    <span class="stat-label">דפים בפרויקט</span>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-counter="8" data-suffix="">0</span>
+                    <span class="stat-label">מקורות מחקריים</span>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-counter="8" data-suffix="">0</span>
+                    <span class="stat-label">גורמים שזוהו</span>
+                </div>
+                <div class="stat-item fade-in">
+                    <span class="stat-number" data-counter="2026" data-suffix="">0</span>
+                    <span class="stat-label">שנת הפרויקט</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pages Section -->
+    <section class="pages-section" id="pages">
+        <div class="container">
+            <h2 class="section-title fade-in">דפי הפרויקט</h2>
+            <p class="section-subtitle fade-in">חקור את כל היבטי הנושא דרך 6 דפים מעמיקים ואינטראקטיביים</p>
+
+            <div class="pages-grid">
+                <a href="page1.html" class="page-card fade-in">
+                    <div class="page-card-header">
+                        <span class="page-number">1</span>
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="page-card-body">
+                        <h3 class="page-card-title">כתבות ומקורות</h3>
+                        <p class="page-card-desc">אוסף 8 הכתבות והמחקרים שבהם נעשה שימוש בעבודה - עם תיאור קצר וקישור למקור המקורי.</p>
+                        <span class="page-card-cta">לעיון במקורות <i class="fas fa-arrow-left"></i></span>
+                    </div>
+                </a>
+
+                <a href="page2.html" class="page-card fade-in">
+                    <div class="page-card-header">
+                        <span class="page-number">2</span>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="page-card-body">
+                        <h3 class="page-card-title">ממצאי הסקר</h3>
+                        <p class="page-card-desc">הצגה ויזואלית של 6 הממצאים המרכזיים שעלו בסקר שנערך במסגרת העבודה.</p>
+                        <span class="page-card-cta">צפה בממצאים <i class="fas fa-arrow-left"></i></span>
+                    </div>
+                </a>
+
+                <a href="page3.html" class="page-card fade-in">
+                    <div class="page-card-header">
+                        <span class="page-number">3</span>
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="page-card-body">
+                        <h3 class="page-card-title">גורמים לבעיה</h3>
+                        <p class="page-card-desc">שמונה גורמים שזוהו בסקירת הספרות - מנשק בלתי חוקי ועד מחסור בהזדמנויות לצעירים.</p>
+                        <span class="page-card-cta">חקור את הגורמים <i class="fas fa-arrow-left"></i></span>
+                    </div>
+                </a>
+
+                <a href="page4.html" class="page-card fade-in">
+                    <div class="page-card-header">
+                        <span class="page-number">4</span>
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div class="page-card-body">
+                        <h3 class="page-card-title">תוכנית הפתרון</h3>
+                        <p class="page-card-desc">הפתרון שנבחר בעבודה: השקעה חברתית-כלכלית - חינוך, תעסוקה, תשתיות ורווחה.</p>
+                        <span class="page-card-cta">צפה בתוכנית <i class="fas fa-arrow-left"></i></span>
+                    </div>
+                </a>
+
+                <a href="page5.html" class="page-card fade-in">
+                    <div class="page-card-header">
+                        <span class="page-number">5</span>
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="page-card-body">
+                        <h3 class="page-card-title">השפעת הפתרון</h3>
+                        <p class="page-card-desc">השוואה איכותית בין המצב הקיים למצב האפשרי לאחר יישום הפתרון - ללא מספרים מומצאים.</p>
+                        <span class="page-card-cta">קרא את ההשוואה <i class="fas fa-arrow-left"></i></span>
+                    </div>
+                </a>
+
+                <a href="page7.html" class="page-card fade-in">
+                    <div class="page-card-header">
+                        <span class="page-number">6</span>
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <div class="page-card-body">
+                        <h3 class="page-card-title">סימולציה אינטראקטיבית</h3>
+                        <p class="page-card-desc">הדמיה אינטראקטיבית של ההשפעה של הפתרון על יישוב פיקטיבי - הפעל את הצירים וצפה בשינוי.</p>
+                        <span class="page-card-cta">התחל סימולציה <i class="fas fa-arrow-left"></i></span>
+                    </div>
+                </a>
+
+                <a href="page6.html" class="page-card fade-in">
+                    <div class="page-card-header">
+                        <span class="page-number">7</span>
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="page-card-body">
+                        <h3 class="page-card-title">עוזר AI אקדמי</h3>
+                        <p class="page-card-desc">צ'אט אינטראקטיבי עם בינה מלאכותית שעונה אך ורק על סמך מקורות העבודה והסקר.</p>
+                        <span class="page-card-cta">דבר עם ה-AI <i class="fas fa-arrow-left"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info section -->
+    <section class="info-section">
+        <div class="container">
+            <h2 class="section-title fade-in">על הפרויקט</h2>
+            <p class="section-subtitle fade-in">פרויקט אזרחות שמטרתו להעלות מודעות ולהציע פתרונות אמיתיים</p>
+
+            <div class="info-grid">
+                <div class="info-item fade-in">
+                    <div class="info-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>מחקר מעמיק</h3>
+                    <p>איסוף ועיבוד נתונים ממקורות שונים על מנת להציג תמונה מקיפה של המצב</p>
+                </div>
+                <div class="info-item fade-in">
+                    <div class="info-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>הצגה ויזואלית</h3>
+                    <p>גרפים, סטטיסטיקות ותרשימים שמקלים על ההבנה של נתונים מורכבים</p>
+                </div>
+                <div class="info-item fade-in">
+                    <div class="info-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>הצעת פתרונות</h3>
+                    <p>הצגת פתרונות חברתיים וכלכליים שיכולים לתרום לצמצום הבעיה</p>
+                </div>
+                <div class="info-item fade-in">
+                    <div class="info-icon"><i class="fas fa-users"></i></div>
+                    <h3>קול הציבור</h3>
+                    <p>הצגת ממצאי סקרים ודעות הציבור על דרכי הפעולה הרצויות</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>פרויקט אזרחות</h4>
+                <p>פרויקט מחקרי הבוחן את משבר האלימות בחברה הערבית בישראל ומציע פתרונות בני קיימא.</p>
+            </div>
+            <div class="footer-col">
+                <h4>דפי הפרויקט</h4>
+                <a href="page1.html">חדשות וכתבות</a>
+                <a href="page2.html">נתונים וסטטיסטיקות</a>
+                <a href="page3.html">גורמים לבעיה</a>
+                <a href="page4.html">תוכנית ממשלתית</a>
+            </div>
+            <div class="footer-col">
+                <h4>עוד</h4>
+                <a href="page5.html">השפעה על האדם</a>
+                <a href="page6.html">עוזר AI</a>
+                <a href="#pages">חזרה למעלה</a>
+            </div>
+            <div class="footer-col">
+                <h4>הצהרה</h4>
+                <p>הפרויקט נועד למטרות לימודיות והסברתיות בלבד.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 פרויקט אזרחות | כל הזכויות שמורות</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

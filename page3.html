@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>גורמים לבעיה | פרויקט אזרחות</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #050505;
+        }
+
+        .doc-hero {
+            min-height: 70vh;
+            background:
+                linear-gradient(135deg, rgba(0,0,0,0.85), rgba(40,0,0,0.5)),
+                radial-gradient(circle at 30% 50%, rgba(220,53,69,0.15), transparent 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .doc-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .doc-hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .doc-hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        .source-info {
+            background: rgba(13,110,253,0.08);
+            border-right: 4px solid #4dabf7;
+            padding: 1.3rem 1.8rem;
+            border-radius: 0 12px 12px 0;
+            color: #b8d4ff;
+            margin: 3rem auto;
+            max-width: 1100px;
+            line-height: 1.7;
+        }
+
+        .source-info i {
+            color: #4dabf7;
+            margin-left: 0.5rem;
+        }
+
+        /* Causes grid */
+        .causes-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, #0a0a0a, #0f0f0f);
+        }
+
+        .causes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+
+        .cause-card {
+            background: linear-gradient(135deg, #131313, #0d0d0d);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2.2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cause-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #dc3545, #ff6b6b);
+            border-radius: 0 20px 20px 0;
+        }
+
+        .cause-card::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            right: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(220,53,69,0.1), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .cause-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(220,53,69,0.4);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .cause-card:hover::after {
+            opacity: 1;
+        }
+
+        .cause-num {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.5rem;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: rgba(220,53,69,0.12);
+            font-family: 'Rubik', sans-serif;
+            line-height: 1;
+        }
+
+        .cause-icon-wrap {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 25px rgba(220,53,69,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cause-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cause-text {
+            color: #bbb;
+            font-size: 0.97rem;
+            line-height: 1.75;
+            margin-bottom: 1.3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cause-connection {
+            background: rgba(220,53,69,0.07);
+            border-right: 3px solid rgba(220,53,69,0.4);
+            padding: 1rem 1.2rem;
+            border-radius: 0 10px 10px 0;
+            color: #ddd;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cause-connection strong {
+            color: #ff6b6b;
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Conclusion */
+        .conclusion {
+            padding: 7rem 2rem;
+            background:
+                linear-gradient(135deg, rgba(220,53,69,0.08), rgba(0,0,0,0.9)),
+                radial-gradient(circle at center, rgba(220,53,69,0.12), transparent 60%);
+            text-align: center;
+            position: relative;
+        }
+
+        .conclusion h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: #fff;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            line-height: 1.4;
+            max-width: 1000px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .conclusion p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .conclusion-cta {
+            margin-top: 3rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-halved logo-icon"></i>
+                <span>פרויקט אזרחות</span>
+            </a>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> בית</a></li>
+                <li><a href="page1.html"><i class="fas fa-newspaper"></i> חדשות</a></li>
+                <li><a href="page2.html"><i class="fas fa-chart-line"></i> נתונים</a></li>
+                <li><a href="page3.html" class="active"><i class="fas fa-search"></i> גורמים</a></li>
+                <li><a href="page4.html"><i class="fas fa-landmark"></i> תוכנית</a></li>
+                <li><a href="page5.html"><i class="fas fa-user-shield"></i> השפעה</a></li>
+                <li><a href="page7.html"><i class="fas fa-cubes"></i> סימולציה</a></li>
+                <li><a href="page6.html"><i class="fas fa-robot"></i> AI עוזר</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="doc-hero">
+        <div class="doc-hero-content">
+            <span class="news-category"><i class="fas fa-magnifying-glass"></i> ניתוח גורמים</span>
+            <h1>הגורמים המרכזיים לאלימות בחברה הערבית</h1>
+            <p>שמונה גורמים שזוהו בסקירת הספרות כתורמים להחרפת האלימות והפשיעה בחברה הערבית בישראל. הגורמים משתלבים זה בזה ויוצרים את המציאות המורכבת.</p>
+        </div>
+    </section>
+
+    <!-- Source note -->
+    <div class="source-info fade-in">
+        <i class="fas fa-circle-info"></i>
+        <strong>הערה:</strong>
+        הגורמים המוצגים בעמוד זה מבוססים על סקירת הספרות והמקורות שנעשה בהם שימוש בעבודה. אין בעמוד זה נתונים סטטיסטיים או הערכות מדויקות - רק ניסוחים כלליים מתוך הסקירה.
+    </div>
+
+    <!-- Causes Grid -->
+    <section class="causes-section">
+        <div class="container">
+            <h2 class="section-title fade-in">שמונה גורמים מרכזיים</h2>
+            <p class="section-subtitle fade-in">כפי שעולים מסקירת הספרות</p>
+
+            <div class="causes-grid">
+                <!-- Cause 1 -->
+                <div class="cause-card fade-in">
+                    <div class="cause-num">01</div>
+                    <div class="cause-icon-wrap"><i class="fas fa-gun"></i></div>
+                    <h3 class="cause-title">זמינות נשק בלתי חוקי</h3>
+                    <p class="cause-text">
+                        אחד הגורמים המרכזיים שעולים מסקירת המקורות הוא זמינות גבוהה של נשק בלתי חוקי בחברה הערבית.
+                        זמינות זו מקנה כלי הסלמה מסוכן ביחסים בין-אישיים ובין-משפחתיים.
+                    </p>
+                    <div class="cause-connection">
+                        <strong>הקשר לאלימות:</strong>
+                        נוכחות הנשק מאפשרת הסלמה מהירה של סכסוכים יומיומיים לאירועי אלימות חמורים.
+                    </div>
+                </div>
+
+                <!-- Cause 2 -->
+                <div class="cause-card fade-in">
+                    <div class="cause-num">02</div>
+                    <div class="cause-icon-wrap"><i class="fas fa-user-secret"></i></div>
+                    <h3 class="cause-title">פעילות ארגוני פשיעה</h3>
+                    <p class="cause-text">
+                        מהמקורות עולה כי ארגוני הפשיעה הפכו לגורם דומיננטי בחברה הערבית.
+                        פעילותם משפיעה על אופי האלימות ומחלישה את תחושת הביטחון הציבורית.
+                    </p>
+                    <div class="cause-connection">
+                        <strong>הקשר לאלימות:</strong>
+                        ארגוני הפשיעה מובילים סכסוכים פנימיים ופועלים תוך שימוש בכוח ובאיומים.
+                    </div>
+                </div>
+
+                <!-- Cause 3 -->
+                <div class="cause-card fade-in">
+                    <div class="cause-num">03</div>
+                    <div class="cause-icon-wrap"><i class="fas fa-users-slash"></i></div>
+                    <h3 class="cause-title">סכסוכים משפחתיים וחמולתיים</h3>
+                    <p class="cause-text">
+                        סקירת הספרות מצביעה על סכסוכים בין משפחות וחמולות כגורם תורם משמעותי.
+                        סכסוכים אלו יכולים להתפתח לאלימות מתמשכת על פני דורות.
+                    </p>
+                    <div class="cause-connection">
+                        <strong>הקשר לאלימות:</strong>
+                        ממצאי הסקר מאששים: 50% מהמשיבים הביעו הסכמה חזקה לכך שסכסוכים משפחתיים תורמים לאלימות.
+                    </div>
+                </div>
+
+                <!-- Cause 4 -->
+                <div class="cause-card fade-in">
+                    <div class="cause-num">04</div>
+                    <div class="cause-icon-wrap"><i class="fas fa-coins"></i></div>
+                    <h3 class="cause-title">קשיים חברתיים וכלכליים</h3>
+                    <p class="cause-text">
+                        מהספרות עולה כי קשיים חברתיים וכלכליים - כגון אבטלה, מצב כלכלי קשה ומחסור בתשתיות -
+                        מהווים קרקע פורייה להתפשטות הפשיעה והאלימות.
+                    </p>
+                    <div class="cause-connection">
+                        <strong>הקשר לאלימות:</strong>
+                        קשיים אלו מגדילים את הפגיעות של צעירים להשפעה של ארגוני פשיעה.
+                    </div>
+                </div>
+
+                <!-- Cause 5 -->
+                <div class="cause-card fade-in">
+                    <div class="cause-num">05</div>
+                    <div class="cause-icon-wrap"><i class="fas fa-handshake-slash"></i></div>
+                    <h3 class="cause-title">חוסר אמון במשטרה</h3>
+                    <p class="cause-text">
+                        סקירת המקורות מעידה על חוסר אמון בין הציבור הערבי למשטרה.
+                        חוסר האמון פוגע בשיתוף הפעולה הנדרש לאכיפת חוק יעילה.
+                    </p>
+                    <div class="cause-connection">
+                        <strong>הקשר לאלימות:</strong>
+                        ממצאי הסקר מאששים: 50% מהמשיבים הביעו הסכמה חזקה לכך שקיים חוסר אמון בין הציבור למשטרה.
+                    </div>
+                </div>
+
+                <!-- Cause 6 -->
+                <div class="cause-card fade-in">
+                    <div class="cause-num">06</div>
+                    <div class="cause-icon-wrap"><i class="fas fa-gavel"></i></div>
+                    <h3 class="cause-title">קשיים באכיפת החוק</h3>
+                    <p class="cause-text">
+                        מהמקורות עולה כי קיימים קשיים מובנים באכיפת החוק בחברה הערבית.
+                        קשיים אלו מאפשרים לעבריינים תחושת חופש פעולה ומחלישים את הרתעת החוק.
+                    </p>
+                    <div class="cause-connection">
+                        <strong>הקשר לאלימות:</strong>
+                        כשהאכיפה חלשה, מעגל האלימות נוטה להתעצם.
+                    </div>
+                </div>
+
+                <!-- Cause 7 -->
+                <div class="cause-card fade-in">
+                    <div class="cause-num">07</div>
+                    <div class="cause-icon-wrap"><i class="fas fa-building-shield"></i></div>
+                    <h3 class="cause-title">היעדר משילות</h3>
+                    <p class="cause-text">
+                        מקורות שונים מצביעים על היעדר משילות מספקת ביישובים הערביים.
+                        חולשת הריבון משפיעה על האפקטיביות של מוסדות המדינה בהתמודדות עם הבעיה.
+                    </p>
+                    <div class="cause-connection">
+                        <strong>הקשר לאלימות:</strong>
+                        בהיעדר משילות מלאה, ארגוני פשיעה ממלאים את החלל ויוצרים מערכות אלימות.
+                    </div>
+                </div>
+
+                <!-- Cause 8 -->
+                <div class="cause-card fade-in">
+                    <div class="cause-num">08</div>
+                    <div class="cause-icon-wrap"><i class="fas fa-person-walking"></i></div>
+                    <h3 class="cause-title">מחסור בהזדמנויות לצעירים</h3>
+                    <p class="cause-text">
+                        מהספרות עולה כי מחסור בהזדמנויות חינוך, השכלה ותעסוקה בקרב צעירים
+                        מהווה גורם תורם משמעותי. צעירים ללא הזדמנויות הם פגיעים יותר.
+                    </p>
+                    <div class="cause-connection">
+                        <strong>הקשר לאלימות:</strong>
+                        מחסור בהזדמנויות מגדיל את הסיכוי להתחברות לעולם הפשיעה כפתרון כלכלי.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="conclusion">
+        <div class="container">
+            <h2 class="fade-in">
+                האלימות אינה נובעת מגורם אחד בלבד,<br>
+                אלא משילוב של בעיות חברתיות, כלכליות וביטחוניות
+            </h2>
+            <p class="fade-in">
+                מהממצאים והספרות עולה כי המשבר הוא רב-ממדי. רק התייחסות משולבת לכל הגורמים -
+                כולל אכיפת חוק, בניית אמון, יצירת הזדמנויות והשקעה חברתית-כלכלית -
+                יכולה להוביל לשינוי משמעותי וארוך טווח.
+            </p>
+            <div class="conclusion-cta fade-in">
+                <a href="page4.html" class="btn btn-primary">
+                    <i class="fas fa-lightbulb"></i> צפו בתוכנית הפתרון
+                </a>
+                <a href="page2.html" class="btn btn-outline">
+                    <i class="fas fa-chart-bar"></i> חזרה לנתונים
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>פרויקט אזרחות</h4>
+                <p>פרויקט מחקרי הבוחן את האלימות והפשיעה בחברה הערבית בישראל.</p>
+            </div>
+            <div class="footer-col">
+                <h4>קישורים</h4>
+                <a href="index.html">דף הבית</a>
+                <a href="page1.html">כתבות ומקורות</a>
+                <a href="page2.html">נתונים וסטטיסטיקות</a>
+                <a href="page4.html">תוכנית הפתרון</a>
+            </div>
+            <div class="footer-col">
+                <h4>הגורמים</h4>
+                <a href="#">נשק בלתי חוקי</a>
+                <a href="#">ארגוני פשיעה</a>
+                <a href="#">סכסוכים משפחתיים</a>
+                <a href="#">קשיים חברתיים-כלכליים</a>
+            </div>
+            <div class="footer-col">
+                <h4>הצהרה</h4>
+                <p>הפרויקט נועד למטרות לימודיות והסברתיות בלבד.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 פרויקט אזרחות | כל הזכויות שמורות</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

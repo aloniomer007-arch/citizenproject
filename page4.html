@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תוכנית הפתרון | פרויקט אזרחות</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a1929, #001428);
+        }
+
+        .gov-hero {
+            min-height: 80vh;
+            background:
+                linear-gradient(135deg, rgba(0,20,50,0.85), rgba(0,40,80,0.6)),
+                radial-gradient(circle at 70% 30%, rgba(13,110,253,0.25), transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(13,110,253,0.15), transparent 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .gov-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(13,110,253,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13,110,253,0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .gov-emblem {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #0d6efd, #4dabf7);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+            box-shadow: 0 0 60px rgba(13,110,253,0.5);
+            animation: glow 3s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 60px rgba(13,110,253,0.5); }
+            50% { box-shadow: 0 0 100px rgba(13,110,253,0.8); }
+        }
+
+        .gov-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+        }
+
+        .gov-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            color: #4dabf7;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(77,171,247,0.3);
+        }
+
+        .gov-hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 40px rgba(13,110,253,0.5);
+        }
+
+        .gov-hero .subtitle {
+            font-size: 1.3rem;
+            color: #b8d4ff;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            max-width: 850px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .gov-source-note {
+            background: rgba(13,110,253,0.08);
+            border-right: 4px solid #4dabf7;
+            padding: 1.3rem 1.8rem;
+            border-radius: 0 12px 12px 0;
+            color: #b8d4ff;
+            margin: 3rem auto;
+            max-width: 1100px;
+            line-height: 1.7;
+        }
+
+        .gov-source-note i {
+            color: #4dabf7;
+            margin-left: 0.5rem;
+        }
+
+        /* Solution support banner */
+        .support-banner {
+            background: linear-gradient(135deg, rgba(40,167,69,0.1), rgba(40,167,69,0.05));
+            border: 1px solid rgba(40,167,69,0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .support-banner .big-percent {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4dd07a, #28a745);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .support-banner h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .support-banner p {
+            color: #b8d4ff;
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Plan sections */
+        .plan-section {
+            background: linear-gradient(180deg, #0a1929, #051528);
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        .plan-card {
+            background: linear-gradient(135deg, rgba(13,110,253,0.08), rgba(13,110,253,0.02));
+            border: 1px solid rgba(13,110,253,0.2);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            border-color: rgba(77,171,247,0.5);
+            transform: translateX(-10px);
+            background: linear-gradient(135deg, rgba(13,110,253,0.15), rgba(13,110,253,0.05));
+        }
+
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #0d6efd, #4dabf7);
+            border-radius: 0 24px 24px 0;
+        }
+
+        .plan-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .plan-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #0d6efd, #4dabf7);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(13,110,253,0.4);
+            flex-shrink: 0;
+        }
+
+        .plan-card h3 {
+            font-size: 1.6rem;
+            color: #fff;
+            font-weight: 800;
+            flex: 1;
+        }
+
+        .plan-card > p {
+            color: #b8d4ff;
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .plan-feature {
+            background: rgba(255,255,255,0.03);
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .plan-feature:hover {
+            background: rgba(77,171,247,0.1);
+            border-color: rgba(77,171,247,0.3);
+            transform: translateY(-3px);
+        }
+
+        .plan-feature i {
+            color: #4dabf7;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .plan-feature span {
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Principles */
+        .principles {
+            background: linear-gradient(135deg, #051528, #0a1929);
+            padding: 5rem 2rem;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .principle-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(77,171,247,0.4);
+            background: rgba(77,171,247,0.05);
+        }
+
+        .principle-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #0d6efd, #4dabf7);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.4rem;
+        }
+
+        .principle-card h4 {
+            color: #fff;
+            margin-bottom: 0.6rem;
+            font-size: 1.1rem;
+        }
+
+        .principle-card p {
+            color: #b8d4ff;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* Final statement */
+        .final-statement {
+            padding: 7rem 2rem;
+            background:
+                linear-gradient(135deg, rgba(13,110,253,0.1), rgba(0,0,0,0.6)),
+                radial-gradient(circle at center, rgba(13,110,253,0.18), transparent 60%);
+            text-align: center;
+        }
+
+        .final-statement h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: #fff;
+            font-weight: 900;
+            line-height: 1.4;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #fff, #4dabf7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .final-statement p {
+            color: #b8d4ff;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .plan-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-halved logo-icon"></i>
+                <span>פרויקט אזרחות</span>
+            </a>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> בית</a></li>
+                <li><a href="page1.html"><i class="fas fa-newspaper"></i> חדשות</a></li>
+                <li><a href="page2.html"><i class="fas fa-chart-line"></i> נתונים</a></li>
+                <li><a href="page3.html"><i class="fas fa-search"></i> גורמים</a></li>
+                <li><a href="page4.html" class="active"><i class="fas fa-landmark"></i> תוכנית</a></li>
+                <li><a href="page5.html"><i class="fas fa-user-shield"></i> השפעה</a></li>
+                <li><a href="page7.html"><i class="fas fa-cubes"></i> סימולציה</a></li>
+                <li><a href="page6.html"><i class="fas fa-robot"></i> AI עוזר</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="gov-hero">
+        <div class="gov-hero-content">
+            <div class="gov-emblem">
+                <i class="fas fa-landmark"></i>
+            </div>
+            <span class="gov-tag"><i class="fas fa-handshake"></i> הפתרון המוצע בעבודה</span>
+            <h1>השקעה חברתית וכלכלית<br>בחברה הערבית</h1>
+            <p class="subtitle">הפתרון שנבחר בעבודת המחקר - התמודדות עם שורשי הבעיה באמצעות השקעה חברתית-כלכלית רחבה</p>
+        </div>
+    </section>
+
+    <!-- Source note -->
+    <div class="gov-source-note fade-in">
+        <i class="fas fa-circle-info"></i>
+        <strong>הערה:</strong>
+        עמוד זה מציג את הפתרון שנבחר בעבודה - השקעה חברתית וכלכלית. הצירים המוצגים הם תחומי השקעה כלליים שיכולים לתרום להפחתת האלימות, ולא תוכנית ספציפית של גוף ממשלתי קונקרטי. אין בעמוד תקציבים מפורטים או שמות פרויקטים ספציפיים.
+    </div>
+
+    <!-- Support Banner -->
+    <section class="section">
+        <div class="container">
+            <div class="support-banner fade-in">
+                <div class="big-percent">55.6%</div>
+                <h3>תמיכה ציבורית בפתרון</h3>
+                <p>על פי ממצאי הסקר שנערך במסגרת העבודה, 55.6% מהמשיבים הביעו תמיכה חזקה בהשקעה חברתית וכלכלית כפתרון להתמודדות עם האלימות בחברה הערבית.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Sections -->
+    <section class="plan-section" id="plan">
+        <div class="container">
+            <h2 class="section-title fade-in" style="background: linear-gradient(135deg, #fff, #4dabf7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">תחומי ההשקעה המוצעים</h2>
+            <p class="section-subtitle fade-in" style="color: #b8d4ff;">צירי פעולה שיכולים לתרום להפחתת האלימות</p>
+
+            <!-- 1. Education -->
+            <div class="plan-card fade-in">
+                <div class="plan-header">
+                    <div class="plan-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>השקעה בחינוך</h3>
+                </div>
+                <p>
+                    השקעה במערכת החינוך נתפסת כדרך מרכזית ליצירת הזדמנויות לדור הצעיר.
+                    חיזוק החינוך הפורמלי והבלתי פורמלי יכול להוות חומת מגן בפני התדרדרות לפשיעה ולחזק את ההשתלבות החברתית והכלכלית.
+                </p>
+                <div class="plan-features">
+                    <div class="plan-feature"><i class="fas fa-school"></i> <span>חיזוק מערכת החינוך</span></div>
+                    <div class="plan-feature"><i class="fas fa-book-open"></i> <span>תוכניות לימוד מועשרות</span></div>
+                    <div class="plan-feature"><i class="fas fa-people-roof"></i> <span>חינוך לערכי שלום וסובלנות</span></div>
+                    <div class="plan-feature"><i class="fas fa-medal"></i> <span>תמיכה בהשכלה גבוהה</span></div>
+                </div>
+            </div>
+
+            <!-- 2. Youth Centers -->
+            <div class="plan-card fade-in">
+                <div class="plan-header">
+                    <div class="plan-icon"><i class="fas fa-users"></i></div>
+                    <h3>מרכזי נוער</h3>
+                </div>
+                <p>
+                    הקמת מרכזי נוער ביישובים הערביים יכולה לתת לבני נוער מסגרת תומכת, פעילויות ערך,
+                    ומקום בטוח להתפתחות אישית. מרכזים אלו עשויים להוות אלטרנטיבה משמעותית להשפעה של ארגוני פשיעה.
+                </p>
+                <div class="plan-features">
+                    <div class="plan-feature"><i class="fas fa-basketball"></i> <span>פעילויות ספורט ופנאי</span></div>
+                    <div class="plan-feature"><i class="fas fa-music"></i> <span>חוגי אומנות ותרבות</span></div>
+                    <div class="plan-feature"><i class="fas fa-hands-helping"></i> <span>תוכניות חונכות</span></div>
+                    <div class="plan-feature"><i class="fas fa-heart"></i> <span>תמיכה רגשית וייעוץ</span></div>
+                </div>
+            </div>
+
+            <!-- 3. Vocational Training -->
+            <div class="plan-card fade-in">
+                <div class="plan-header">
+                    <div class="plan-icon"><i class="fas fa-tools"></i></div>
+                    <h3>הכשרות מקצועיות</h3>
+                </div>
+                <p>
+                    תוכניות הכשרה מקצועית יכולות לפתוח שערים לתעסוקה איכותית.
+                    מתן כלים מקצועיים לצעירים ולמבוגרים מאפשר להם להשתלב בשוק העבודה ולהפחית את התלות הכלכלית שמובילה לפשיעה.
+                </p>
+                <div class="plan-features">
+                    <div class="plan-feature"><i class="fas fa-laptop-code"></i> <span>הכשרה בתחומים טכנולוגיים</span></div>
+                    <div class="plan-feature"><i class="fas fa-screwdriver-wrench"></i> <span>הכשרה במקצועות הביקוש</span></div>
+                    <div class="plan-feature"><i class="fas fa-language"></i> <span>שיפור מיומנויות עברית</span></div>
+                    <div class="plan-feature"><i class="fas fa-certificate"></i> <span>תעודות מקצועיות</span></div>
+                </div>
+            </div>
+
+            <!-- 4. Employment -->
+            <div class="plan-card fade-in">
+                <div class="plan-header">
+                    <div class="plan-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>יצירת מקומות עבודה</h3>
+                </div>
+                <p>
+                    יצירת מקומות עבודה ביישובים הערביים ובסביבתם היא אחד הצעדים המשמעותיים להפחתת האלימות.
+                    תעסוקה יציבה מספקת פרנסה, תחושת ערך עצמי ואלטרנטיבה לעולם הפשיעה.
+                </p>
+                <div class="plan-features">
+                    <div class="plan-feature"><i class="fas fa-industry"></i> <span>אזורי תעסוקה חדשים</span></div>
+                    <div class="plan-feature"><i class="fas fa-handshake"></i> <span>שיתוף עם המעסיקים</span></div>
+                    <div class="plan-feature"><i class="fas fa-route"></i> <span>נגישות לשוק העבודה</span></div>
+                    <div class="plan-feature"><i class="fas fa-equals"></i> <span>שוויון הזדמנויות</span></div>
+                </div>
+            </div>
+
+            <!-- 5. Infrastructure -->
+            <div class="plan-card fade-in">
+                <div class="plan-header">
+                    <div class="plan-icon"><i class="fas fa-city"></i></div>
+                    <h3>פיתוח תשתיות</h3>
+                </div>
+                <p>
+                    השקעה בתשתיות פיזיות ביישובים הערביים - תחבורה ציבורית, מרחבים ציבוריים, ותשתיות קהילתיות -
+                    יכולה לשפר את איכות החיים ולהוות בסיס לצמיחה כלכלית וחברתית.
+                </p>
+                <div class="plan-features">
+                    <div class="plan-feature"><i class="fas fa-bus"></i> <span>תחבורה ציבורית משופרת</span></div>
+                    <div class="plan-feature"><i class="fas fa-tree"></i> <span>מרחבים ציבוריים מטופחים</span></div>
+                    <div class="plan-feature"><i class="fas fa-road"></i> <span>תשתיות דרכים</span></div>
+                    <div class="plan-feature"><i class="fas fa-wifi"></i> <span>תשתיות דיגיטליות</span></div>
+                </div>
+            </div>
+
+            <!-- 6. Small Businesses -->
+            <div class="plan-card fade-in">
+                <div class="plan-header">
+                    <div class="plan-icon"><i class="fas fa-store"></i></div>
+                    <h3>תמיכה בעסקים מקומיים</h3>
+                </div>
+                <p>
+                    תמיכה בעסקים קטנים ובינוניים ביישובים הערביים יכולה לחזק את הכלכלה המקומית,
+                    ליצור מקומות עבודה מקומיים ולעודד צמיחה חברתית מבפנים.
+                </p>
+                <div class="plan-features">
+                    <div class="plan-feature"><i class="fas fa-coins"></i> <span>סיוע בהקמת עסקים</span></div>
+                    <div class="plan-feature"><i class="fas fa-chart-line"></i> <span>ליווי וייעוץ עסקי</span></div>
+                    <div class="plan-feature"><i class="fas fa-globe"></i> <span>גישה לשווקים</span></div>
+                    <div class="plan-feature"><i class="fas fa-piggy-bank"></i> <span>הקלות מס ומימון</span></div>
+                </div>
+            </div>
+
+            <!-- 7. Welfare Services -->
+            <div class="plan-card fade-in">
+                <div class="plan-header">
+                    <div class="plan-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>חיזוק שירותי הרווחה</h3>
+                </div>
+                <p>
+                    חיזוק שירותי הרווחה ביישובים הערביים מאפשר מענה לאוכלוסיות בסיכון,
+                    ליווי משפחות במצוקה, ותמיכה בקורבנות אלימות. שירותי רווחה איכותיים הם מרכיב חיוני בפתרון.
+                </p>
+                <div class="plan-features">
+                    <div class="plan-feature"><i class="fas fa-house-medical"></i> <span>מרכזי תמיכה למשפחות</span></div>
+                    <div class="plan-feature"><i class="fas fa-brain"></i> <span>שירותי בריאות הנפש</span></div>
+                    <div class="plan-feature"><i class="fas fa-shield-heart"></i> <span>תמיכה בקורבנות אלימות</span></div>
+                    <div class="plan-feature"><i class="fas fa-people-group"></i> <span>תוכניות קהילתיות</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principles -->
+    <section class="principles">
+        <div class="container">
+            <h2 class="section-title fade-in" style="background: linear-gradient(135deg, #fff, #4dabf7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">עקרונות מנחים</h2>
+            <p class="section-subtitle fade-in" style="color: #b8d4ff;">העקרונות שצריכים להנחות את יישום הפתרון</p>
+
+            <div class="principles-grid">
+                <div class="principle-card fade-in">
+                    <div class="principle-icon"><i class="fas fa-clock"></i></div>
+                    <h4>פתרון ארוך טווח</h4>
+                    <p>הבעיה דורשת השקעה לטווח ארוך. אין פתרונות קסם.</p>
+                </div>
+
+                <div class="principle-card fade-in">
+                    <div class="principle-icon"><i class="fas fa-puzzle-piece"></i></div>
+                    <h4>גישה משולבת</h4>
+                    <p>שילוב של מספר תחומים יחד - חינוך, תעסוקה, רווחה.</p>
+                </div>
+
+                <div class="principle-card fade-in">
+                    <div class="principle-icon"><i class="fas fa-people-arrows"></i></div>
+                    <h4>שיתוף הקהילה</h4>
+                    <p>שיתוף הציבור הערבי בעיצוב הפתרונות וביישומם.</p>
+                </div>
+
+                <div class="principle-card fade-in">
+                    <div class="principle-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h4>שוויון הזדמנויות</h4>
+                    <p>יצירת הזדמנויות שוות לכל אזרח, ללא קשר למקור.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Statement -->
+    <section class="final-statement">
+        <div class="container">
+            <h2 class="fade-in">
+                פתרון ארוך טווח מחייב<br>טיפול בגורמי העומק של הבעיה
+            </h2>
+            <p class="fade-in">
+                מהממצאים והספרות עולה כי הפתרון לאלימות בחברה הערבית אינו טמון באכיפה בלבד. השקעה חברתית וכלכלית
+                שמטפלת בגורמי השורש - מחסור בהזדמנויות, קשיים כלכליים והיעדר תשתיות - יכולה להוות מנוף לשינוי אמיתי.
+            </p>
+            <div class="hero-buttons fade-in" style="margin-top: 2rem;">
+                <a href="page5.html" class="btn btn-primary" style="background: linear-gradient(135deg, #0d6efd, #4dabf7);">
+                    <i class="fas fa-user"></i> איך זה משפיע על האזרח
+                </a>
+                <a href="page6.html" class="btn btn-outline">
+                    <i class="fas fa-robot"></i> שאל את ה-AI
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>פרויקט אזרחות</h4>
+                <p>פרויקט מחקרי הבוחן את האלימות והפשיעה בחברה הערבית בישראל.</p>
+            </div>
+            <div class="footer-col">
+                <h4>קישורים</h4>
+                <a href="index.html">דף הבית</a>
+                <a href="page1.html">כתבות ומקורות</a>
+                <a href="page2.html">נתונים וסטטיסטיקות</a>
+                <a href="page3.html">גורמים לבעיה</a>
+            </div>
+            <div class="footer-col">
+                <h4>צירי ההשקעה</h4>
+                <a href="#">חינוך</a>
+                <a href="#">תעסוקה</a>
+                <a href="#">תשתיות</a>
+                <a href="#">רווחה</a>
+            </div>
+            <div class="footer-col">
+                <h4>הצהרה</h4>
+                <p>הפרויקט נועד למטרות לימודיות והסברתיות בלבד.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 פרויקט אזרחות | כל הזכויות שמורות</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>השפעת הפתרון | פרויקט אזרחות</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #050505;
+        }
+
+        .story-hero {
+            min-height: 60vh;
+            background:
+                linear-gradient(135deg, rgba(0,0,0,0.7), rgba(40,0,0,0.4)),
+                radial-gradient(circle at 30% 70%, rgba(220,53,69,0.15), transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(40,167,69,0.12), transparent 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .story-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #dc3545, #fff, #28a745);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 6s linear infinite;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        @keyframes gradientFlow {
+            to { background-position: 200% center; }
+        }
+
+        .story-hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .source-info {
+            background: rgba(13,110,253,0.08);
+            border-right: 4px solid #4dabf7;
+            padding: 1.3rem 1.8rem;
+            border-radius: 0 12px 12px 0;
+            color: #b8d4ff;
+            margin: 3rem auto;
+            max-width: 1100px;
+            line-height: 1.7;
+        }
+
+        .source-info i {
+            color: #4dabf7;
+            margin-left: 0.5rem;
+        }
+
+        /* Story sections */
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .before-section {
+            background: linear-gradient(180deg, #0a0a0a, #1a0505);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .before-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(220,53,69,0.08), transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(80,0,0,0.18), transparent 50%);
+            pointer-events: none;
+        }
+
+        .after-section {
+            background: linear-gradient(180deg, #051a0a, #0a1a0a);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .after-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(40,167,69,0.12), transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(77,208,122,0.08), transparent 50%);
+            pointer-events: none;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .before-section .section-label {
+            background: rgba(220,53,69,0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(220,53,69,0.3);
+        }
+
+        .after-section .section-label {
+            background: rgba(40,167,69,0.15);
+            color: #4dd07a;
+            border: 1px solid rgba(40,167,69,0.3);
+        }
+
+        .story-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .before-section .story-title {
+            background: linear-gradient(135deg, #fff, #dc3545);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .after-section .story-title {
+            background: linear-gradient(135deg, #fff, #28a745);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-visual {
+            background: linear-gradient(135deg, #1a0a0a, #0a0a0a);
+            border-radius: 24px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .after-section .story-visual {
+            background: linear-gradient(135deg, #0a1a0a, #051a0a);
+        }
+
+        .visual-icon {
+            font-size: 8rem;
+            color: rgba(220,53,69,0.55);
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 25px rgba(220,53,69,0.3));
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        .after-section .visual-icon {
+            color: rgba(40,167,69,0.7);
+            filter: drop-shadow(0 0 25px rgba(40,167,69,0.3));
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .visual-tag {
+            background: rgba(0,0,0,0.4);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .story-list {
+            list-style: none;
+        }
+
+        .story-list li {
+            padding: 1rem 1.3rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .before-section .story-list li {
+            background: rgba(220,53,69,0.05);
+            border-right: 4px solid #dc3545;
+            color: #ddd;
+        }
+
+        .before-section .story-list li:hover {
+            background: rgba(220,53,69,0.1);
+            transform: translateX(-5px);
+        }
+
+        .after-section .story-list li {
+            background: rgba(40,167,69,0.05);
+            border-right: 4px solid #28a745;
+            color: #ddd;
+        }
+
+        .after-section .story-list li:hover {
+            background: rgba(40,167,69,0.1);
+            transform: translateX(-5px);
+        }
+
+        .story-list li i {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .before-section .story-list li i {
+            color: #dc3545;
+        }
+
+        .after-section .story-list li i {
+            color: #28a745;
+        }
+
+        /* VS transition */
+        .vs-section {
+            background: linear-gradient(180deg, #1a0505, #051a0a);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .vs-circle {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dc3545, #28a745);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 0 60px rgba(220,53,69,0.3), 0 0 60px rgba(40,167,69,0.3);
+            animation: pulseRing 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .vs-section h3 {
+            color: #fff;
+            font-size: 1.6rem;
+            margin-top: 2rem;
+            font-weight: 800;
+        }
+
+        /* Areas of life */
+        .areas-section {
+            background: linear-gradient(135deg, #0a0a1a, #050505);
+            padding: 6rem 2rem;
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 3rem;
+        }
+
+        .area-card {
+            background: linear-gradient(135deg, #131313, #0d0d0d);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 18px;
+            padding: 2rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .area-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(77,171,247,0.4);
+        }
+
+        .area-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4dabf7, #0d6efd);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .area-card h4 {
+            color: #fff;
+            font-size: 1.15rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .area-card p {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Hope section */
+        .hope-section {
+            min-height: 50vh;
+            background:
+                linear-gradient(135deg, rgba(40,167,69,0.12), rgba(13,110,253,0.08)),
+                radial-gradient(circle at center, rgba(77,208,122,0.15), transparent 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hope-content {
+            max-width: 900px;
+        }
+
+        .hope-icon {
+            font-size: 5rem;
+            background: linear-gradient(135deg, #28a745, #4dd07a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hope-section h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            background: linear-gradient(135deg, #fff, #4dd07a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .hope-section p {
+            font-size: 1.2rem;
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .visual-icon {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-halved logo-icon"></i>
+                <span>פרויקט אזרחות</span>
+            </a>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> בית</a></li>
+                <li><a href="page1.html"><i class="fas fa-newspaper"></i> חדשות</a></li>
+                <li><a href="page2.html"><i class="fas fa-chart-line"></i> נתונים</a></li>
+                <li><a href="page3.html"><i class="fas fa-search"></i> גורמים</a></li>
+                <li><a href="page4.html"><i class="fas fa-landmark"></i> תוכנית</a></li>
+                <li><a href="page5.html" class="active"><i class="fas fa-user-shield"></i> השפעה</a></li>
+                <li><a href="page7.html"><i class="fas fa-cubes"></i> סימולציה</a></li>
+                <li><a href="page6.html"><i class="fas fa-robot"></i> AI עוזר</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="story-hero">
+        <div class="story-container">
+            <span class="news-category" style="background: linear-gradient(135deg, #dc3545, #28a745);">
+                <i class="fas fa-arrow-right-arrow-left"></i> לפני ואחרי
+            </span>
+            <h1 style="margin-top: 1rem;">איך הפתרון משנה את החיים</h1>
+            <p>השוואה כללית בין המצב הקיים בחברה הערבית למצב האפשרי לאחר השקעה חברתית-כלכלית רחבה - לא במספרים, אלא בתחושת חיים יומיומית.</p>
+        </div>
+    </section>
+
+    <!-- Source note -->
+    <div class="source-info fade-in">
+        <i class="fas fa-circle-info"></i>
+        <strong>הערה:</strong>
+        העמוד מציג השוואה כללית ואיכותית בין המצב הקיים למצב האפשרי לאחר השקעה. אין בעמוד נתונים סטטיסטיים, שמות אנשים פרטיים או אחוזי שינוי - רק תיאור כללי של תחושות החיים ואיכות החיים.
+    </div>
+
+    <!-- BEFORE -->
+    <section class="before-section">
+        <div class="story-container">
+            <div style="text-align: center;">
+                <span class="section-label"><i class="fas fa-clock-rotate-left"></i> המצב הקיים</span>
+                <h2 class="story-title">תחושת חיים יומיומית בחברה הערבית</h2>
+                <p style="color: #aaa; font-size: 1.1rem; max-width: 700px; margin: 1rem auto 0; line-height: 1.7;">
+                    על פי סקירת הספרות והממצאים, אלו האתגרים שמלווים את החיים היומיומיים של אזרחים בחברה הערבית.
+                </p>
+            </div>
+
+            <div class="story-content">
+                <div class="story-visual slide-right">
+                    <i class="fas fa-cloud-bolt visual-icon"></i>
+                    <div class="visual-tag">המצב הקיים</div>
+                </div>
+
+                <ul class="story-list slide-left">
+                    <li>
+                        <i class="fas fa-moon"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">פחד לצאת בלילה</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">תחושת חוסר ביטחון יומיומית במרחב הציבורי</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-briefcase"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">פחות הזדמנויות עבודה</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">קושי במציאת תעסוקה איכותית ויציבה</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-shield-halved"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">חוסר ביטחון אישי</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">חשש מהגעה לאזורים מסוימים ביישוב</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-school-flag"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">נשירה ממסגרות</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">מחסור במסגרות תומכות לבני נוער</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-handshake-slash"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">חוסר אמון במוסדות</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">פגיעה בקשר בין הציבור לרשויות</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- VS -->
+    <section class="vs-section">
+        <div class="vs-circle">VS</div>
+        <h3>השוואה בין שני מצבים</h3>
+    </section>
+
+    <!-- AFTER -->
+    <section class="after-section">
+        <div class="story-container">
+            <div style="text-align: center;">
+                <span class="section-label"><i class="fas fa-arrow-trend-up"></i> המצב האפשרי</span>
+                <h2 class="story-title">חיים אחרי השקעה חברתית-כלכלית</h2>
+                <p style="color: #aaa; font-size: 1.1rem; max-width: 700px; margin: 1rem auto 0; line-height: 1.7;">
+                    תיאור כללי של איך החיים יכולים להיראות לאחר יישום הפתרון של השקעה חברתית וכלכלית רחבה בקהילה.
+                </p>
+            </div>
+
+            <div class="story-content">
+                <div class="story-visual slide-right">
+                    <i class="fas fa-sun visual-icon"></i>
+                    <div class="visual-tag">המצב האפשרי</div>
+                </div>
+
+                <ul class="story-list slide-left">
+                    <li>
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">יותר מסגרות לצעירים</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">מרכזי נוער ותוכניות העשרה זמינים לכל</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-briefcase"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">יותר מקומות עבודה</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">תעסוקה נגישה ואיכותית קרוב לבית</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-shield-heart"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">תחושת ביטחון טובה יותר</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">סביבת חיים בטוחה ושקטה</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-people-roof"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">חיזוק הקהילה</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">קשרים קהילתיים חזקים ותומכים</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <strong style="color: #fff; display: block; margin-bottom: 0.2rem;">השכלה ופיתוח אישי</strong>
+                            <span style="font-size: 0.9rem; color: #aaa;">נגישות גבוהה לחינוך ולהכשרות</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Areas of Life -->
+    <section class="areas-section">
+        <div class="container">
+            <h2 class="section-title fade-in" style="background: linear-gradient(135deg, #fff, #4dd07a); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                תחומי השפעה בחיי היומיום
+            </h2>
+            <p class="section-subtitle fade-in">השקעה חברתית-כלכלית משפיעה על מגוון תחומים בחיי האזרח</p>
+
+            <div class="areas-grid">
+                <div class="area-card fade-in">
+                    <div class="area-icon"><i class="fas fa-house"></i></div>
+                    <h4>תחושת ביטחון בבית</h4>
+                    <p>חיזוק תחושת הביטחון במרחב הביתי ובסביבה הקרובה, צעידה ברחוב ללא חשש.</p>
+                </div>
+
+                <div class="area-card fade-in">
+                    <div class="area-icon"><i class="fas fa-baby"></i></div>
+                    <h4>חינוך הילדים</h4>
+                    <p>סביבת חינוך איכותית יותר עם תוכניות העשרה והזדמנויות התפתחות לדור הצעיר.</p>
+                </div>
+
+                <div class="area-card fade-in">
+                    <div class="area-icon"><i class="fas fa-handshake"></i></div>
+                    <h4>הזדמנויות תעסוקה</h4>
+                    <p>גישה רחבה יותר לשוק העבודה ומקומות עבודה איכותיים ביישובים הערביים.</p>
+                </div>
+
+                <div class="area-card fade-in">
+                    <div class="area-icon"><i class="fas fa-people-group"></i></div>
+                    <h4>חיים קהילתיים</h4>
+                    <p>קהילה מאוחדת ופעילה עם תמיכה הדדית בין המשפחות והדורות.</p>
+                </div>
+
+                <div class="area-card fade-in">
+                    <div class="area-icon"><i class="fas fa-route"></i></div>
+                    <h4>תחבורה ונגישות</h4>
+                    <p>שיפור בתחבורה הציבורית ובתשתיות מאפשר תנועה חופשית והזדמנויות רחבות יותר.</p>
+                </div>
+
+                <div class="area-card fade-in">
+                    <div class="area-icon"><i class="fas fa-heart-pulse"></i></div>
+                    <h4>בריאות הנפש</h4>
+                    <p>סביבת חיים שקטה יותר תורמת לשיפור באיכות החיים ובבריאות הנפשית.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hope -->
+    <section class="hope-section">
+        <div class="hope-content">
+            <div class="hope-icon fade-in"><i class="fas fa-seedling"></i></div>
+            <h2 class="fade-in">שינוי אמיתי מתחיל בהשקעה באנשים</h2>
+            <p class="fade-in">
+                מאחורי כל סטטיסטיקה ומספר, יש אדם. כשמשקיעים בחינוך, בתעסוקה, ברווחה ובתשתיות -
+                לא רק יוצרים נתונים טובים יותר, אלא משנים את החוויה היומיומית של אזרחים שלמים.
+                זוהי הדרך אל פתרון אמיתי וארוך טווח.
+            </p>
+            <div class="hero-buttons fade-in" style="margin-top: 2.5rem;">
+                <a href="page6.html" class="btn btn-primary" style="background: linear-gradient(135deg, #28a745, #4dd07a); box-shadow: 0 10px 25px rgba(40,167,69,0.4);">
+                    <i class="fas fa-robot"></i> שאל את ה-AI על הפתרונות
+                </a>
+                <a href="page4.html" class="btn btn-outline">
+                    <i class="fas fa-arrow-right"></i> חזרה לתוכנית
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>פרויקט אזרחות</h4>
+                <p>פרויקט מחקרי הבוחן את האלימות והפשיעה בחברה הערבית בישראל.</p>
+            </div>
+            <div class="footer-col">
+                <h4>קישורים</h4>
+                <a href="index.html">דף הבית</a>
+                <a href="page1.html">כתבות ומקורות</a>
+                <a href="page2.html">נתונים וסטטיסטיקות</a>
+                <a href="page3.html">גורמים לבעיה</a>
+            </div>
+            <div class="footer-col">
+                <h4>עוד</h4>
+                <a href="page4.html">תוכנית הפתרון</a>
+                <a href="page6.html">עוזר AI</a>
+            </div>
+            <div class="footer-col">
+                <h4>הצהרה</h4>
+                <p>ההשוואה איכותית בלבד וללא נתונים מדויקים.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 פרויקט אזרחות | כל הזכויות שמורות</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

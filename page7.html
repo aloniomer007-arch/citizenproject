@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>עתיד היישוב - סימולציה | פרויקט אזרחות</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #050505;
+        }
+
+        /* Hero */
+        .sim-hero {
+            min-height: 45vh;
+            background:
+                linear-gradient(135deg, rgba(0,0,0,0.7), rgba(40,0,0,0.4)),
+                radial-gradient(circle at 30% 50%, rgba(220,53,69,0.18), transparent 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 3rem;
+            text-align: center;
+        }
+
+        .sim-hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .sim-hero p {
+            font-size: 1.15rem;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .sim-source-note {
+            background: rgba(13,110,253,0.08);
+            border-right: 4px solid #4dabf7;
+            padding: 1.3rem 1.8rem;
+            border-radius: 0 12px 12px 0;
+            color: #b8d4ff;
+            margin: 2.5rem auto;
+            max-width: 1100px;
+            line-height: 1.7;
+        }
+
+        .sim-source-note i {
+            color: #4dabf7;
+            margin-left: 0.5rem;
+        }
+
+        /* ========== VILLAGE SCENE ========== */
+        .simulation-section {
+            padding: 3rem 2rem 5rem;
+        }
+
+        .sim-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .village-world {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            isolation: isolate;
+        }
+
+        /* Sky layer */
+        .sky {
+            position: relative;
+            height: 380px;
+            background: linear-gradient(180deg,
+                #1a0a0a 0%,
+                #2d0808 30%,
+                #3d1010 70%,
+                #2d1818 100%);
+            transition: background 2s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .village-world[data-progress="1"] .sky {
+            background: linear-gradient(180deg,
+                #1a1a0a 0%,
+                #2d2008 30%,
+                #3d3010 70%,
+                #2d2818 100%);
+        }
+
+        .village-world[data-progress="2"] .sky {
+            background: linear-gradient(180deg,
+                #0d1a25 0%,
+                #1a2d40 30%,
+                #2d4060 70%,
+                #4060a0 100%);
+        }
+
+        .village-world[data-progress="3"] .sky {
+            background: linear-gradient(180deg,
+                #1a3550 0%,
+                #2d5577 30%,
+                #4080a0 70%,
+                #60a0c0 100%);
+        }
+
+        .village-world[data-progress="4"] .sky {
+            background: linear-gradient(180deg,
+                #4a90c4 0%,
+                #6ab0d4 25%,
+                #88c8e0 55%,
+                #abe1d4 90%,
+                #d4ecd0 100%);
+        }
+
+        /* Sun/Storm element */
+        .celestial {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(220,53,69,0.6), rgba(150,30,40,0.3));
+            box-shadow: 0 0 60px rgba(220,53,69,0.4);
+            transition: all 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .village-world[data-progress="2"] .celestial {
+            background: radial-gradient(circle, rgba(255,180,80,0.7), rgba(220,140,40,0.4));
+            box-shadow: 0 0 80px rgba(255,180,80,0.5);
+            top: 30px;
+        }
+
+        .village-world[data-progress="3"] .celestial {
+            background: radial-gradient(circle, rgba(255,220,100,0.85), rgba(255,180,60,0.5));
+            box-shadow: 0 0 100px rgba(255,220,100,0.6);
+            top: 25px;
+        }
+
+        .village-world[data-progress="4"] .celestial {
+            background: radial-gradient(circle, rgba(255,240,180,1), rgba(255,200,80,0.7));
+            box-shadow: 0 0 120px rgba(255,240,180,0.8);
+            top: 20px;
+            animation: sunGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes sunGlow {
+            0%, 100% { box-shadow: 0 0 120px rgba(255,240,180,0.8); }
+            50% { box-shadow: 0 0 160px rgba(255,240,180,1); }
+        }
+
+        /* Sun rays - appear only at full progress */
+        .sun-rays {
+            position: absolute;
+            top: 60px;
+            left: 100px;
+            width: 0;
+            height: 0;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 2s ease;
+            z-index: 0;
+        }
+
+        .village-world[data-progress="4"] .sun-rays {
+            opacity: 1;
+        }
+
+        .sun-rays::before, .sun-rays::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: conic-gradient(
+                rgba(255,240,180,0.3) 0deg, transparent 30deg,
+                rgba(255,240,180,0.3) 60deg, transparent 90deg,
+                rgba(255,240,180,0.3) 120deg, transparent 150deg,
+                rgba(255,240,180,0.3) 180deg, transparent 210deg,
+                rgba(255,240,180,0.3) 240deg, transparent 270deg,
+                rgba(255,240,180,0.3) 300deg, transparent 330deg
+            );
+            border-radius: 50%;
+            animation: rayRotate 30s linear infinite;
+            filter: blur(8px);
+        }
+
+        @keyframes rayRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Storm clouds */
+        .clouds {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            transition: opacity 2s ease;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(20, 5, 5, 0.7);
+            border-radius: 50%;
+            filter: blur(15px);
+            animation: cloudDrift 25s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(1) { width: 200px; height: 70px; top: 30px; right: 10%; animation-delay: 0s; }
+        .cloud:nth-child(2) { width: 280px; height: 90px; top: 70px; right: 35%; animation-delay: 5s; background: rgba(40, 10, 10, 0.6); }
+        .cloud:nth-child(3) { width: 220px; height: 75px; top: 50px; right: 60%; animation-delay: 10s; }
+        .cloud:nth-child(4) { width: 180px; height: 60px; top: 90px; right: 80%; animation-delay: 15s; background: rgba(30, 5, 5, 0.5); }
+
+        @keyframes cloudDrift {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-30px); }
+        }
+
+        .village-world[data-progress="2"] .cloud { opacity: 0.4; background: rgba(50, 50, 60, 0.5); }
+        .village-world[data-progress="3"] .cloud { opacity: 0.25; background: rgba(200, 220, 240, 0.4); }
+        .village-world[data-progress="4"] .cloud { opacity: 0.15; background: rgba(255, 255, 255, 0.5); }
+
+        /* Smoke particles (crisis) */
+        .smoke-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .smoke {
+            position: absolute;
+            bottom: -50px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(80,30,30,0.5), transparent 70%);
+            border-radius: 50%;
+            animation: smokeRise 8s ease-out infinite;
+            opacity: 0;
+        }
+
+        .smoke:nth-child(1) { right: 20%; animation-delay: 0s; }
+        .smoke:nth-child(2) { right: 45%; animation-delay: 2s; }
+        .smoke:nth-child(3) { right: 70%; animation-delay: 4s; }
+        .smoke:nth-child(4) { right: 90%; animation-delay: 6s; }
+
+        .village-world[data-progress="0"] .smoke { opacity: 0.7; }
+        .village-world[data-progress="1"] .smoke { opacity: 0.45; }
+        .village-world[data-progress="2"] .smoke { opacity: 0.2; }
+        .village-world[data-progress="3"] .smoke { opacity: 0; }
+        .village-world[data-progress="4"] .smoke { opacity: 0; display: none; }
+
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            20% { opacity: 0.7; }
+            100% { transform: translateY(-300px) scale(2.5); opacity: 0; }
+        }
+
+        /* Ground */
+        .ground {
+            height: 80px;
+            background: linear-gradient(180deg, #2d1818, #1a0808);
+            position: relative;
+            transition: background 2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .village-world[data-progress="2"] .ground {
+            background: linear-gradient(180deg, #2d2818, #1a1408);
+        }
+
+        .village-world[data-progress="3"] .ground {
+            background: linear-gradient(180deg, #2a3520, #1a2010);
+        }
+
+        .village-world[data-progress="4"] .ground {
+            background: linear-gradient(180deg, #4a6030, #2a3818);
+        }
+
+        /* Buildings container */
+        .buildings-row {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding: 0 5%;
+            z-index: 2;
+            animation: villageShake 0.5s ease-in-out infinite;
+        }
+
+        .village-world[data-progress="1"] .buildings-row { animation: villageShake 0.8s ease-in-out infinite; animation-iteration-count: 3; }
+        .village-world[data-progress="2"] .buildings-row { animation: none; }
+        .village-world[data-progress="3"] .buildings-row { animation: none; }
+        .village-world[data-progress="4"] .buildings-row { animation: none; }
+
+        @keyframes villageShake {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-1.5px) translateY(0.5px); }
+            50% { transform: translateX(1px) translateY(-1px); }
+            75% { transform: translateX(-0.5px) translateY(1px); }
+        }
+
+        /* Individual building */
+        .building {
+            position: relative;
+            width: 110px;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+        }
+
+        .building-body {
+            background: linear-gradient(180deg, #3a2020, #2a1515);
+            border: 2px solid rgba(220,53,69,0.4);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.4);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: brightness(0.5);
+        }
+
+        .building.active .building-body {
+            background: linear-gradient(180deg, #ffd47a, #e9a020);
+            border-color: rgba(255,210,100,0.8);
+            box-shadow: 0 -10px 40px rgba(255,200,80,0.4),
+                        0 0 30px rgba(255,200,80,0.3);
+            filter: brightness(1);
+        }
+
+        /* Roof for school */
+        .building.school .building-body {
+            height: 80px;
+            margin-top: 30px;
+        }
+
+        .building.school .building-body::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: -10px;
+            right: -10px;
+            height: 30px;
+            background: linear-gradient(180deg, #4a2020, #3a1818);
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            transition: background 1s ease;
+        }
+
+        .building.school.active .building-body::before {
+            background: linear-gradient(180deg, #ffb84a, #ff8c20);
+        }
+
+        /* Office (employment) - tall */
+        .building.office .building-body {
+            height: 130px;
+        }
+
+        /* Community center - wider, rounded */
+        .building.community .building-body {
+            height: 95px;
+            border-radius: 50% 50% 8px 8px / 25% 25% 8px 8px;
+        }
+
+        /* Youth center - moderate height */
+        .building.youth .building-body {
+            height: 100px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        /* Windows */
+        .windows {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            padding: 12px;
+            gap: 6px;
+        }
+
+        .building.school .windows {
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            padding-top: 18px;
+        }
+
+        .building.office .windows {
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+        }
+
+        .building.community .windows {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 1fr;
+            padding-top: 28px;
+        }
+
+        .building.youth .windows {
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+        }
+
+        .window {
+            background: rgba(40, 20, 20, 0.8);
+            border-radius: 3px;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.5);
+        }
+
+        .building.active .window {
+            background: #fff8d0;
+            box-shadow: 0 0 8px rgba(255,240,150,0.8),
+                        inset 0 0 4px rgba(255,255,200,1);
+            animation: windowFlicker 3s ease-in-out infinite;
+        }
+
+        .building.active .window:nth-child(odd) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes windowFlicker {
+            0%, 100% { background: #fff8d0; }
+            50% { background: #fff5b8; }
+        }
+
+        /* Warning indicator on each building */
+        .building-warning {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 32px;
+            height: 32px;
+            background: #dc3545;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 900;
+            box-shadow: 0 0 15px rgba(220,53,69,0.8);
+            animation: warningBlink 1s ease-in-out infinite;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            z-index: 5;
+        }
+
+        @keyframes warningBlink {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+            50% { transform: translateX(-50%) scale(1.15); opacity: 0.7; }
+        }
+
+        .building.active .building-warning {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+        }
+
+        /* Success checkmark - appears on activation */
+        .building-success {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #28a745, #4dd07a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(40,167,69,0.8);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 6;
+        }
+
+        .building.active .building-success {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+            transition-delay: 0.3s;
+        }
+
+        /* Building label */
+        .building-label {
+            text-align: center;
+            color: #ddd;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            transition: color 0.6s ease;
+            position: relative;
+            z-index: 3;
+        }
+
+        .building.active + .building-label,
+        .building.active .building-label {
+            color: #fff;
+        }
+
+        /* Activation burst effect */
+        .activation-burst {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 30px;
+            height: 30px;
+            border: 3px solid #ffd700;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 4;
+        }
+
+        .building.active .activation-burst {
+            animation: burst 1.5s ease-out 0.2s;
+        }
+
+        @keyframes burst {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; border-width: 3px; }
+            100% { transform: translate(-50%, -50%) scale(8); opacity: 0; border-width: 0px; }
+        }
+
+        /* Floating up icons on activation */
+        .float-icons {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .floating-icon {
+            position: absolute;
+            color: #ffd700;
+            font-size: 1.2rem;
+            opacity: 0;
+            text-shadow: 0 0 10px rgba(255,215,0,0.6);
+        }
+
+        .building.active .floating-icon {
+            animation: floatUp 3s ease-out forwards;
+        }
+
+        .building.active .floating-icon:nth-child(1) { animation-delay: 0.4s; left: -25px; }
+        .building.active .floating-icon:nth-child(2) { animation-delay: 0.7s; left: 0px; }
+        .building.active .floating-icon:nth-child(3) { animation-delay: 1.0s; left: 25px; }
+        .building.active .floating-icon:nth-child(4) { animation-delay: 1.3s; left: -10px; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-150px) scale(1.4); opacity: 0; }
+        }
+
+        /* Community connection lines (appear when welfare activated) */
+        .connection-lines {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .village-world.welfare-active .connection-lines {
+            opacity: 0.5;
+        }
+
+        .connection-lines svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .connection-line {
+            stroke: rgba(255, 200, 100, 0.4);
+            stroke-width: 2;
+            stroke-dasharray: 5 5;
+            fill: none;
+            animation: dashMove 20s linear infinite;
+        }
+
+        @keyframes dashMove {
+            to { stroke-dashoffset: -100; }
+        }
+
+        /* Light particles for improved state */
+        .light-particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .village-world[data-progress="3"] .light-particles,
+        .village-world[data-progress="4"] .light-particles {
+            opacity: 1;
+        }
+
+        .light-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff8c0;
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(255,240,150,0.8);
+            animation: floatParticle 6s ease-in-out infinite;
+        }
+
+        .light-particle:nth-child(1) { top: 60%; right: 10%; animation-delay: 0s; }
+        .light-particle:nth-child(2) { top: 40%; right: 30%; animation-delay: 1s; }
+        .light-particle:nth-child(3) { top: 70%; right: 50%; animation-delay: 2s; }
+        .light-particle:nth-child(4) { top: 50%; right: 70%; animation-delay: 3s; }
+        .light-particle:nth-child(5) { top: 65%; right: 85%; animation-delay: 4s; }
+        .light-particle:nth-child(6) { top: 35%; right: 20%; animation-delay: 5s; background: #c0e8ff; }
+        .light-particle:nth-child(7) { top: 55%; right: 60%; animation-delay: 2.5s; background: #d0ffe0; }
+        .light-particle:nth-child(8) { top: 45%; right: 45%; animation-delay: 3.5s; background: #ffc0e0; }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translate(0, 0); opacity: 0.4; }
+            50% { transform: translate(20px, -25px); opacity: 1; }
+        }
+
+        /* Alert popups */
+        .alerts-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 10;
+            max-width: 300px;
+            pointer-events: none;
+        }
+
+        .alert-popup {
+            background: rgba(220, 53, 69, 0.95);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            padding: 0.7rem 1.1rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: alertSlide 5s ease-out forwards;
+            transform: translateX(150%);
+        }
+
+        .alert-popup.positive {
+            background: rgba(40, 167, 69, 0.95);
+        }
+
+        .alert-popup i {
+            font-size: 1rem;
+        }
+
+        @keyframes alertSlide {
+            0% { transform: translateX(150%); opacity: 0; }
+            10% { transform: translateX(0); opacity: 1; }
+            85% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(150%); opacity: 0; }
+        }
+
+        /* Scene status banner */
+        .scene-status-banner {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(15px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 1s ease;
+        }
+
+        .scene-status-banner i {
+            color: #ff6b6b;
+            transition: color 1s ease;
+        }
+
+        .village-world[data-progress="4"] .scene-status-banner {
+            background: rgba(40,167,69,0.15);
+            border-color: rgba(40,167,69,0.4);
+        }
+
+        .village-world[data-progress="4"] .scene-status-banner i {
+            color: #4dd07a;
+        }
+
+        /* Success overlay */
+        .success-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 15;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+            background: linear-gradient(135deg, rgba(40,167,69,0.05), rgba(255,215,100,0.05));
+        }
+
+        .village-world[data-progress="4"] .success-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-overlay-content {
+            text-align: center;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(20px);
+            padding: 2rem 3rem;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            transform: scale(0.8);
+            transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+        }
+
+        .village-world[data-progress="4"] .success-overlay-content {
+            transform: scale(1);
+        }
+
+        .success-overlay h3 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #fff, #ffd700, #4dd07a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+        }
+
+        .success-overlay p {
+            color: #d4ffe0;
+            line-height: 1.6;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        /* Confetti for success */
+        .confetti-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 14;
+        }
+
+        .confetti {
+            position: absolute;
+            top: -10px;
+            width: 8px;
+            height: 12px;
+            opacity: 0;
+        }
+
+        .village-world[data-progress="4"] .confetti {
+            animation: confettiFall 4s ease-in infinite;
+        }
+
+        .confetti:nth-child(1) { right: 5%; background: #ffd700; animation-delay: 0s; }
+        .confetti:nth-child(2) { right: 15%; background: #4dd07a; animation-delay: 0.3s; }
+        .confetti:nth-child(3) { right: 25%; background: #4dabf7; animation-delay: 0.6s; }
+        .confetti:nth-child(4) { right: 35%; background: #ff8c8c; animation-delay: 0.9s; }
+        .confetti:nth-child(5) { right: 45%; background: #ffd700; animation-delay: 1.2s; }
+        .confetti:nth-child(6) { right: 55%; background: #4dd07a; animation-delay: 1.5s; }
+        .confetti:nth-child(7) { right: 65%; background: #4dabf7; animation-delay: 0.2s; }
+        .confetti:nth-child(8) { right: 75%; background: #ffd700; animation-delay: 0.5s; }
+        .confetti:nth-child(9) { right: 85%; background: #ff8c8c; animation-delay: 0.8s; }
+        .confetti:nth-child(10) { right: 95%; background: #4dd07a; animation-delay: 1.1s; }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+        }
+
+        /* ========== CONTROL PANEL ========== */
+        .control-panel {
+            background: linear-gradient(135deg, #0a1929, #051528);
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(13,110,253,0.2);
+        }
+
+        .control-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .control-header h2 {
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            color: #fff;
+            margin-bottom: 0.6rem;
+            font-weight: 900;
+        }
+
+        .control-header p {
+            color: #b8d4ff;
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .progress-section {
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+            color: #b8d4ff;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .progress-track {
+            height: 10px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #dc3545, #ffc107, #28a745);
+            width: 0;
+            border-radius: 10px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, rgba(13,110,253,0.15), rgba(13,110,253,0.05));
+            border: 2px solid rgba(13,110,253,0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #fff;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn:hover:not(.activated) {
+            transform: translateY(-5px);
+            border-color: rgba(77,171,247,0.7);
+            box-shadow: 0 10px 30px rgba(13,110,253,0.25);
+        }
+
+        .action-btn.activated {
+            background: linear-gradient(135deg, rgba(40,167,69,0.2), rgba(40,167,69,0.08));
+            border-color: rgba(40,167,69,0.6);
+            cursor: default;
+        }
+
+        .action-btn-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .action-btn-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #0d6efd, #4dabf7);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            color: #fff;
+            flex-shrink: 0;
+            transition: all 0.4s;
+        }
+
+        .action-btn.activated .action-btn-icon {
+            background: linear-gradient(135deg, #28a745, #4dd07a);
+            transform: scale(1.05) rotate(10deg);
+        }
+
+        .action-btn-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .action-btn-desc {
+            color: #b8d4ff;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+
+        .action-btn-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(13,110,253,0.15);
+            padding: 0.35rem 0.9rem;
+            border-radius: 18px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #4dabf7;
+            transition: all 0.3s;
+        }
+
+        .action-btn.activated .action-btn-status {
+            background: rgba(40,167,69,0.2);
+            color: #4dd07a;
+        }
+
+        .reset-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #ccc;
+            padding: 0.65rem 1.4rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.88rem;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+        }
+
+        .reset-btn:hover {
+            border-color: rgba(220,53,69,0.5);
+            color: #ff6b6b;
+            background: rgba(220,53,69,0.05);
+        }
+
+        /* ========== Comparison Section ========== */
+        .comparison-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #050505, #0a0a0a);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .compare-side {
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+        }
+
+        .compare-side.before {
+            background: linear-gradient(135deg, #2d1010, #1a0808);
+            border: 1px solid rgba(220,53,69,0.3);
+        }
+
+        .compare-side.after {
+            background: linear-gradient(135deg, #0d2a1f, #0a1a14);
+            border: 1px solid rgba(40,167,69,0.3);
+        }
+
+        .compare-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .compare-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .compare-side.before .compare-icon {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+        }
+
+        .compare-side.after .compare-icon {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+        }
+
+        .compare-side h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .compare-list {
+            list-style: none;
+        }
+
+        .compare-list li {
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.65rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            color: #ddd;
+            font-size: 0.93rem;
+            line-height: 1.6;
+            transition: all 0.3s;
+        }
+
+        .compare-side.before .compare-list li {
+            background: rgba(220,53,69,0.05);
+            border-right: 3px solid rgba(220,53,69,0.4);
+        }
+
+        .compare-side.after .compare-list li {
+            background: rgba(40,167,69,0.05);
+            border-right: 3px solid rgba(40,167,69,0.4);
+        }
+
+        .compare-side.before .compare-list li i { color: #ff6b6b; }
+        .compare-side.after .compare-list li i { color: #4dd07a; }
+
+        .compare-list li i {
+            font-size: 1rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+
+        /* Final message */
+        .final-message {
+            padding: 5rem 2rem;
+            text-align: center;
+            background:
+                linear-gradient(135deg, rgba(40,167,69,0.08), rgba(13,110,253,0.05)),
+                radial-gradient(circle at center, rgba(77,208,122,0.1), transparent 60%);
+        }
+
+        .final-message h2 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            background: linear-gradient(135deg, #fff, #4dd07a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+            max-width: 900px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .final-message p {
+            color: #ccc;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .building { width: 80px; }
+            .building.school .building-body { height: 65px; }
+            .building.office .building-body { height: 100px; }
+            .building.community .building-body { height: 75px; }
+            .building.youth .building-body { height: 80px; }
+            .sky { height: 320px; }
+            .buildings-row { padding: 0 3%; }
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid { grid-template-columns: 1fr; }
+            .building { width: 60px; }
+            .alerts-container { right: 10px; max-width: 200px; }
+            .alert-popup { font-size: 0.75rem; padding: 0.5rem 0.8rem; }
+            .scene-status-banner { font-size: 0.8rem; padding: 0.4rem 1rem; }
+            .windows { padding: 6px; gap: 3px; }
+            .control-panel { padding: 1.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-halved logo-icon"></i>
+                <span>פרויקט אזרחות</span>
+            </a>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> בית</a></li>
+                <li><a href="page1.html"><i class="fas fa-newspaper"></i> חדשות</a></li>
+                <li><a href="page2.html"><i class="fas fa-chart-line"></i> נתונים</a></li>
+                <li><a href="page3.html"><i class="fas fa-search"></i> גורמים</a></li>
+                <li><a href="page4.html"><i class="fas fa-landmark"></i> תוכנית</a></li>
+                <li><a href="page5.html"><i class="fas fa-user-shield"></i> השפעה</a></li>
+                <li><a href="page7.html" class="active"><i class="fas fa-cubes"></i> סימולציה</a></li>
+                <li><a href="page6.html"><i class="fas fa-robot"></i> AI עוזר</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="sim-hero">
+        <div class="container">
+            <span class="news-category"><i class="fas fa-cubes"></i> סימולציה אינטראקטיבית</span>
+            <h1 style="margin-top: 1rem;">עתיד היישוב</h1>
+            <p>הדמיה ויזואלית של ההשפעה של פתרון "השקעה חברתית וכלכלית" על יישוב פיקטיבי. הפעל את ארבעת הצירים ותראה את היישוב משתנה לנגד עיניך.</p>
+        </div>
+    </section>
+
+    <!-- Source note -->
+    <div class="sim-source-note fade-in">
+        <i class="fas fa-circle-info"></i>
+        <strong>הערה:</strong>
+        הסימולציה מתבססת על המידע מסקירת הספרות והסקר בלבד. השינויים הוויזואליים מייצגים את המעבר ממצב משבר לחיזוק קהילתי - ללא מספרים, אחוזים או נתונים מומצאים. היישוב המוצג הוא פיקטיבי לצורך המחשה.
+    </div>
+
+    <!-- Simulation -->
+    <section class="simulation-section">
+        <div class="sim-container">
+
+            <!-- THE VILLAGE WORLD -->
+            <div class="village-world" id="villageWorld" data-progress="0">
+
+                <!-- Scene status banner -->
+                <div class="scene-status-banner" id="sceneStatus">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <span>מצב משבר ביישוב</span>
+                </div>
+
+                <!-- Alerts -->
+                <div class="alerts-container" id="alertsContainer"></div>
+
+                <!-- Sky with sun/storm -->
+                <div class="sky">
+                    <div class="sun-rays"></div>
+                    <div class="celestial"></div>
+
+                    <!-- Clouds -->
+                    <div class="clouds">
+                        <div class="cloud"></div>
+                        <div class="cloud"></div>
+                        <div class="cloud"></div>
+                        <div class="cloud"></div>
+                    </div>
+
+                    <!-- Smoke particles -->
+                    <div class="smoke-layer">
+                        <div class="smoke"></div>
+                        <div class="smoke"></div>
+                        <div class="smoke"></div>
+                        <div class="smoke"></div>
+                    </div>
+
+                    <!-- Connection lines (community) -->
+                    <div class="connection-lines">
+                        <svg viewBox="0 0 1000 380" preserveAspectRatio="none">
+                            <path class="connection-line" d="M 150,300 Q 300,250 450,300" />
+                            <path class="connection-line" d="M 450,300 Q 600,250 750,300" />
+                            <path class="connection-line" d="M 150,300 Q 450,200 750,300" />
+                            <path class="connection-line" d="M 300,300 Q 500,180 700,300" />
+                        </svg>
+                    </div>
+
+                    <!-- Light particles for improved state -->
+                    <div class="light-particles">
+                        <span class="light-particle"></span>
+                        <span class="light-particle"></span>
+                        <span class="light-particle"></span>
+                        <span class="light-particle"></span>
+                        <span class="light-particle"></span>
+                        <span class="light-particle"></span>
+                        <span class="light-particle"></span>
+                        <span class="light-particle"></span>
+                    </div>
+                </div>
+
+                <!-- Ground -->
+                <div class="ground"></div>
+
+                <!-- Buildings -->
+                <div class="buildings-row">
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="building school" data-area="education">
+                            <div class="building-warning"><i class="fas fa-exclamation"></i></div>
+                            <div class="building-success"><i class="fas fa-check"></i></div>
+                            <div class="activation-burst"></div>
+                            <div class="float-icons">
+                                <span class="floating-icon"><i class="fas fa-book"></i></span>
+                                <span class="floating-icon"><i class="fas fa-graduation-cap"></i></span>
+                                <span class="floating-icon"><i class="fas fa-star"></i></span>
+                                <span class="floating-icon"><i class="fas fa-lightbulb"></i></span>
+                            </div>
+                            <div class="building-body">
+                                <div class="windows">
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="building-label">בית ספר</div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="building office" data-area="employment">
+                            <div class="building-warning"><i class="fas fa-exclamation"></i></div>
+                            <div class="building-success"><i class="fas fa-check"></i></div>
+                            <div class="activation-burst"></div>
+                            <div class="float-icons">
+                                <span class="floating-icon"><i class="fas fa-briefcase"></i></span>
+                                <span class="floating-icon"><i class="fas fa-chart-line"></i></span>
+                                <span class="floating-icon"><i class="fas fa-coins"></i></span>
+                                <span class="floating-icon"><i class="fas fa-handshake"></i></span>
+                            </div>
+                            <div class="building-body">
+                                <div class="windows">
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="building-label">מקום עבודה</div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="building community" data-area="welfare">
+                            <div class="building-warning"><i class="fas fa-exclamation"></i></div>
+                            <div class="building-success"><i class="fas fa-check"></i></div>
+                            <div class="activation-burst"></div>
+                            <div class="float-icons">
+                                <span class="floating-icon"><i class="fas fa-heart"></i></span>
+                                <span class="floating-icon"><i class="fas fa-people-group"></i></span>
+                                <span class="floating-icon"><i class="fas fa-hand-holding-heart"></i></span>
+                                <span class="floating-icon"><i class="fas fa-house-medical"></i></span>
+                            </div>
+                            <div class="building-body">
+                                <div class="windows">
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="building-label">מרכז קהילה</div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="building youth" data-area="youth">
+                            <div class="building-warning"><i class="fas fa-exclamation"></i></div>
+                            <div class="building-success"><i class="fas fa-check"></i></div>
+                            <div class="activation-burst"></div>
+                            <div class="float-icons">
+                                <span class="floating-icon"><i class="fas fa-music"></i></span>
+                                <span class="floating-icon"><i class="fas fa-basketball"></i></span>
+                                <span class="floating-icon"><i class="fas fa-star"></i></span>
+                                <span class="floating-icon"><i class="fas fa-users"></i></span>
+                            </div>
+                            <div class="building-body">
+                                <div class="windows">
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                    <div class="window"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="building-label">מרכז נוער</div>
+                    </div>
+                </div>
+
+                <!-- Success overlay -->
+                <div class="success-overlay">
+                    <div class="success-overlay-content">
+                        <h3><i class="fas fa-sun"></i> היישוב במצב יציב</h3>
+                        <p>חיזוק יציבות חברתית, שיפור תחושת הביטחון ויותר הזדמנויות לצעירים - הסימולציה ממחישה את הפוטנציאל של פתרון משולב.</p>
+                    </div>
+                </div>
+
+                <!-- Confetti -->
+                <div class="confetti-container">
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                    <div class="confetti"></div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="control-header">
+                    <h2>הפעל את הפתרון</h2>
+                    <p>לחץ על כל אחד מצירי ההשקעה החברתית-כלכלית כדי להחיל אותם על היישוב ולצפות בשינוי הוויזואלי.</p>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>שיפורים שהופעלו</span>
+                        <span id="progressText">0 / 4</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div class="actions-grid">
+                    <button class="action-btn" data-action="education">
+                        <div class="action-btn-header">
+                            <div class="action-btn-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="action-btn-title">חינוך</div>
+                        </div>
+                        <div class="action-btn-desc">חיזוק מערכת החינוך, פתיחת בתי ספר ומסגרות לימוד.</div>
+                        <div class="action-btn-status">
+                            <i class="fas fa-play"></i> לחץ להפעלה
+                        </div>
+                    </button>
+
+                    <button class="action-btn" data-action="employment">
+                        <div class="action-btn-header">
+                            <div class="action-btn-icon"><i class="fas fa-briefcase"></i></div>
+                            <div class="action-btn-title">תעסוקה</div>
+                        </div>
+                        <div class="action-btn-desc">פיתוח מקומות עבודה וייצור הזדמנויות תעסוקה.</div>
+                        <div class="action-btn-status">
+                            <i class="fas fa-play"></i> לחץ להפעלה
+                        </div>
+                    </button>
+
+                    <button class="action-btn" data-action="welfare">
+                        <div class="action-btn-header">
+                            <div class="action-btn-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                            <div class="action-btn-title">רווחה וקהילה</div>
+                        </div>
+                        <div class="action-btn-desc">חיזוק שירותי הרווחה והקשרים הקהילתיים.</div>
+                        <div class="action-btn-status">
+                            <i class="fas fa-play"></i> לחץ להפעלה
+                        </div>
+                    </button>
+
+                    <button class="action-btn" data-action="youth">
+                        <div class="action-btn-header">
+                            <div class="action-btn-icon"><i class="fas fa-users"></i></div>
+                            <div class="action-btn-title">צעירים</div>
+                        </div>
+                        <div class="action-btn-desc">מרכזי נוער, פעילויות ומסגרות תומכות לבני הנוער.</div>
+                        <div class="action-btn-status">
+                            <i class="fas fa-play"></i> לחץ להפעלה
+                        </div>
+                    </button>
+                </div>
+
+                <div style="text-align: center;">
+                    <button class="reset-btn" id="resetBtn">
+                        <i class="fas fa-rotate-right"></i> איפוס הסימולציה
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 class="section-title fade-in">לפני ואחרי</h2>
+            <p class="section-subtitle fade-in">השוואה איכותית בין המצב הקיים לבין המצב לאחר יישום הפתרון</p>
+
+            <div class="comparison-grid">
+                <div class="compare-side before fade-in">
+                    <div class="compare-header">
+                        <div class="compare-icon"><i class="fas fa-clock-rotate-left"></i></div>
+                        <h3>לפני הפתרון</h3>
+                    </div>
+                    <ul class="compare-list">
+                        <li><i class="fas fa-triangle-exclamation"></i><div>חוסר ביטחון ביישוב </div></li>
+                        <li><i class="fas fa-triangle-exclamation"></i><div>השפעת הפשיעה והאלימות על המרחב הציבורי</div></li>
+                        <li><i class="fas fa-triangle-exclamation"></i><div>קשיים חברתיים וכלכליים בקרב התושבים</div></li>
+                        <li><i class="fas fa-triangle-exclamation"></i><div>חוסר אמון במוסדות המדינה</div></li>
+                        <li><i class="fas fa-triangle-exclamation"></i><div>מחסור בהזדמנויות לצעירים</div></li>
+                        <li><i class="fas fa-triangle-exclamation"></i><div>תחושת מצוקה חברתית במשפחות</div></li>
+                    </ul>
+                </div>
+
+                <div class="compare-side after fade-in">
+                    <div class="compare-header">
+                        <div class="compare-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                        <h3>אחרי הפתרון</h3>
+                    </div>
+                    <ul class="compare-list">
+                        <li><i class="fas fa-check-circle"></i><div>חיזוק מערכת החינוך ויצירת הזדמנויות</div></li>
+                        <li><i class="fas fa-check-circle"></i><div>פיתוח אזורי תעסוקה ומקומות עבודה</div></li>
+                        <li><i class="fas fa-check-circle"></i><div>שיפור תחושת הביטחון של התושבים</div></li>
+                        <li><i class="fas fa-check-circle"></i><div>חיזוק היציבות הקהילתית</div></li>
+                        <li><i class="fas fa-check-circle"></i><div>צמצום גורמי סיכון חברתיים</div></li>
+                        <li><i class="fas fa-check-circle"></i><div>תחושת שייכות וחיזוק הקהילה</div></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Message -->
+    <section class="final-message">
+        <div class="container">
+            <h2 class="fade-in">
+                סימולציה ויזואלית של<br>שינוי חברתי אמיתי
+            </h2>
+            <p class="fade-in">
+                כפי שעולה מסקירת הספרות וממצאי הסקר, פתרון משולב הנוגע במספר צירים יחד - חינוך, תעסוקה, רווחה וצעירים - יכול לתרום ליציבות החברתית, לחיזוק הקהילה ולשיפור תחושת הביטחון.
+            </p>
+            <div class="hero-buttons fade-in" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="page4.html" class="btn btn-primary">
+                    <i class="fas fa-landmark"></i> חזרה לתוכנית
+                </a>
+                <a href="page6.html" class="btn btn-outline">
+                    <i class="fas fa-robot"></i> שאל את ה-AI
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>פרויקט אזרחות</h4>
+                <p>פרויקט מחקרי הבוחן את האלימות והפשיעה בחברה הערבית בישראל.</p>
+            </div>
+            <div class="footer-col">
+                <h4>קישורים</h4>
+                <a href="index.html">דף הבית</a>
+                <a href="page1.html">כתבות ומקורות</a>
+                <a href="page2.html">נתונים וסטטיסטיקות</a>
+                <a href="page3.html">גורמים לבעיה</a>
+            </div>
+            <div class="footer-col">
+                <h4>עוד</h4>
+                <a href="page4.html">תוכנית הפתרון</a>
+                <a href="page5.html">השפעה</a>
+                <a href="page6.html">עוזר AI</a>
+            </div>
+            <div class="footer-col">
+                <h4>הצהרה</h4>
+                <p>היישוב המוצג הוא פיקטיבי. הסימולציה איכותית בלבד וללא נתונים מומצאים.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 פרויקט אזרחות | כל הזכויות שמורות</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== Simulation State =====
+        const state = {
+            education: false,
+            employment: false,
+            welfare: false,
+            youth: false
+        };
+
+        // ===== Scene status messages =====
+        const sceneStatuses = [
+            { icon: 'fa-triangle-exclamation', text: 'מצב משבר ביישוב' },
+            { icon: 'fa-spinner', text: 'תחילת השינוי' },
+            { icon: 'fa-arrow-trend-up', text: 'היישוב משתפר' },
+            { icon: 'fa-shield-halved', text: 'יציבות גוברת' },
+            { icon: 'fa-sun', text: 'יציבות קהילתית הושגה' }
+        ];
+
+        // ===== Negative alerts (cycling during crisis) =====
+        const crisisAlerts = [
+            { icon: 'fa-triangle-exclamation', text: 'דווח על אירוע אלימות' },
+            { icon: 'fa-shield-virus', text: 'תחושת חוסר ביטחון גבוהה' },
+            { icon: 'fa-user-slash', text: 'מחסור בהזדמנויות לצעירים' },
+            { icon: 'fa-handshake-slash', text: 'חוסר אמון במוסדות' },
+            { icon: 'fa-cloud-bolt', text: 'מצב חברתי-כלכלי קשה' }
+        ];
+
+        // ===== Positive alerts for each action =====
+        const positiveAlerts = {
+            education: { icon: 'fa-graduation-cap', text: 'מערכת החינוך מתחזקת' },
+            employment: { icon: 'fa-briefcase', text: 'נפתחו מקומות עבודה חדשים' },
+            welfare: { icon: 'fa-people-group', text: 'הקהילה מתחזקת' },
+            youth: { icon: 'fa-star', text: 'מסגרות חדשות לצעירים' }
+        };
+
+        let crisisAlertInterval = null;
+        let crisisAlertIndex = 0;
+
+        // ===== Show alert popup =====
+        function showAlert(alert, positive = false) {
+            const container = document.getElementById('alertsContainer');
+            const div = document.createElement('div');
+            div.className = 'alert-popup' + (positive ? ' positive' : '');
+            div.innerHTML = `<i class="fas ${alert.icon}"></i><span>${alert.text}</span>`;
+            container.appendChild(div);
+
+            // Auto-remove after animation
+            setTimeout(() => {
+                if (div.parentElement) div.remove();
+            }, 5500);
+
+            // Limit to 3 visible
+            while (container.children.length > 3) {
+                container.firstChild.remove();
+            }
+        }
+
+        // ===== Start cycling crisis alerts =====
+        function startCrisisAlerts() {
+            if (crisisAlertInterval) return;
+            showAlert(crisisAlerts[crisisAlertIndex]);
+            crisisAlertIndex = (crisisAlertIndex + 1) % crisisAlerts.length;
+
+            crisisAlertInterval = setInterval(() => {
+                const count = Object.values(state).filter(Boolean).length;
+                // Stop crisis alerts when all 4 are activated
+                if (count >= 4) {
+                    clearInterval(crisisAlertInterval);
+                    crisisAlertInterval = null;
+                    return;
+                }
+                // Show crisis alerts less often as progress increases
+                if (Math.random() > count * 0.2) {
+                    showAlert(crisisAlerts[crisisAlertIndex]);
+                    crisisAlertIndex = (crisisAlertIndex + 1) % crisisAlerts.length;
+                }
+            }, 4500);
+        }
+
+        function stopCrisisAlerts() {
+            if (crisisAlertInterval) {
+                clearInterval(crisisAlertInterval);
+                crisisAlertInterval = null;
+            }
+        }
+
+        // ===== Activate a solution =====
+        function activateAction(action) {
+            if (state[action]) return;
+
+            state[action] = true;
+
+            // Update button
+            const btn = document.querySelector(`[data-action="${action}"]`);
+            btn.classList.add('activated');
+            btn.querySelector('.action-btn-status').innerHTML = '<i class="fas fa-check"></i> הופעל';
+
+            // Activate the corresponding building
+            const building = document.querySelector(`.building[data-area="${action}"]`);
+            if (building) {
+                building.classList.add('active');
+            }
+
+            // Special class for welfare (community connections)
+            if (action === 'welfare') {
+                document.getElementById('villageWorld').classList.add('welfare-active');
+            }
+
+            // Show positive alert
+            showAlert(positiveAlerts[action], true);
+
+            // Update progress
+            const count = Object.values(state).filter(Boolean).length;
+            updateProgress(count);
+
+            // Update scene
+            updateScene(count);
+
+            if (count === 4) {
+                stopCrisisAlerts();
+            }
+        }
+
+        function updateProgress(count) {
+            const bar = document.getElementById('progressBar');
+            const text = document.getElementById('progressText');
+            bar.style.width = (count / 4 * 100) + '%';
+            text.textContent = count + ' / 4';
+        }
+
+        function updateScene(count) {
+            // Update village data-progress
+            document.getElementById('villageWorld').setAttribute('data-progress', count);
+
+            // Update status banner
+            const status = sceneStatuses[Math.min(count, 4)];
+            const banner = document.getElementById('sceneStatus');
+            banner.innerHTML = `<i class="fas ${status.icon}"></i><span>${status.text}</span>`;
+        }
+
+        function resetSimulation() {
+            // Reset state
+            Object.keys(state).forEach(key => state[key] = false);
+
+            // Reset buttons
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.classList.remove('activated');
+                btn.querySelector('.action-btn-status').innerHTML = '<i class="fas fa-play"></i> לחץ להפעלה';
+            });
+
+            // Reset buildings
+            document.querySelectorAll('.building').forEach(b => b.classList.remove('active'));
+
+            // Reset village
+            const village = document.getElementById('villageWorld');
+            village.setAttribute('data-progress', '0');
+            village.classList.remove('welfare-active');
+
+            // Clear alerts
+            document.getElementById('alertsContainer').innerHTML = '';
+
+            // Reset progress
+            updateProgress(0);
+            updateScene(0);
+
+            // Restart crisis alerts
+            crisisAlertIndex = 0;
+            startCrisisAlerts();
+        }
+
+        // ===== Init =====
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activateAction(btn.getAttribute('data-action'));
+            });
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', resetSimulation);
+
+        // Start crisis alerts on page load
+        setTimeout(startCrisisAlerts, 1500);
+    </script>
+</body>
+</html>
