@@ -88,8 +88,13 @@
             box-shadow: 0 20px 60px rgba(0,0,0,0.5);
             display: flex;
             flex-direction: column;
-            height: 70vh;
-            min-height: 500px;
+        }
+
+        .chat-messages-wrapper {
+            min-height: 420px;
+            max-height: 60vh;
+            display: flex;
+            flex-direction: column;
         }
 
         .chat-header {
@@ -311,62 +316,125 @@
             transform: translateY(-2px);
         }
 
-        /* Chat input */
-        .chat-input {
+        /* Q&A Panel - categorized questions */
+        .qa-panel {
             padding: 1.5rem 2rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            background: rgba(0,0,0,0.3);
+            border-top: 2px solid rgba(77,171,247,0.15);
+            background: rgba(0,0,0,0.4);
+        }
+
+        .qa-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .qa-panel::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .qa-panel::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        .qa-panel-title {
+            color: #ccc;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
             display: flex;
-            gap: 1rem;
             align-items: center;
+            gap: 0.5rem;
         }
 
-        .chat-input input {
-            flex: 1;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 14px;
-            padding: 1rem 1.3rem;
-            color: #fff;
-            font-size: 1rem;
-            font-family: inherit;
-            outline: none;
-            transition: all 0.3s;
+        .qa-panel-title i {
+            color: #4dabf7;
         }
 
-        .chat-input input:focus {
-            border-color: rgba(13,110,253,0.6);
-            background: rgba(255,255,255,0.08);
-            box-shadow: 0 0 0 4px rgba(13,110,253,0.1);
+        .qa-category {
+            margin-bottom: 1.2rem;
         }
 
-        .chat-input input::placeholder {
-            color: #666;
+        .qa-category h4 {
+            color: #4dabf7;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(77,171,247,0.15);
         }
 
-        .send-btn {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #0d6efd, #dc3545);
-            border: none;
-            border-radius: 14px;
-            color: #fff;
-            font-size: 1.2rem;
+        .qa-category h4 i {
+            font-size: 0.85rem;
+        }
+
+        .qa-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .qa-btn {
+            background: rgba(13,110,253,0.08);
+            border: 1px solid rgba(13,110,253,0.25);
+            color: #b8d4ff;
+            padding: 0.55rem 1rem;
+            border-radius: 20px;
+            font-size: 0.86rem;
             cursor: pointer;
             transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 5px 20px rgba(13,110,253,0.3);
+            font-family: inherit;
+            text-align: right;
         }
 
-        .send-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(13,110,253,0.4);
+        .qa-btn:hover {
+            background: rgba(13,110,253,0.18);
+            border-color: rgba(77,171,247,0.6);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(13,110,253,0.15);
         }
 
-        .send-btn:active {
+        .qa-btn:active {
             transform: translateY(0);
+        }
+
+        .qa-btn.used {
+            background: rgba(40,167,69,0.08);
+            border-color: rgba(40,167,69,0.3);
+            color: #6dd089;
+        }
+
+        .qa-btn.used::before {
+            content: '✓ ';
+            color: #4dd07a;
+        }
+
+        .qa-footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .reset-chat-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #aaa;
+            padding: 0.55rem 1.3rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .reset-chat-btn:hover {
+            border-color: rgba(220,53,69,0.5);
+            color: #ff6b6b;
+            background: rgba(220,53,69,0.05);
         }
 
         /* Features */
@@ -500,24 +568,25 @@
 
     <!-- Hero -->
     <section class="ai-hero">
-        <span class="ai-badge"><i class="fas fa-circle-check"></i> מערכת מקוונת</span>
-        <h1>AI Assistant – שאל שאלות על הנושא</h1>
-        <p>עוזר בינה מלאכותית חכם שיענה על כל שאלה שלכם בנושא האלימות והפשיעה בחברה הערבית בישראל</p>
+        <span class="ai-badge"><i class="fas fa-circle-check"></i> מערכת שאלות ותשובות</span>
+        <h1>עוזר המידע - שאלות ותשובות</h1>
+        <p>בחר שאלה מהרשימה כדי לקבל תשובה מבוססת על מקורות העבודה והסקר. כל התשובות מוכנות מראש - בלי המצאות ובלי AI חיצוני.</p>
     </section>
 
     <!-- Chat Container -->
     <div class="chat-wrapper">
         <div class="chat-container">
+            <div class="chat-messages-wrapper">
             <div class="chat-header">
                 <div class="chat-bot-info">
                     <div class="chat-avatar"><i class="fas fa-robot"></i></div>
                     <div class="chat-info">
                         <h3>עוזר AI לפרויקט אזרחות</h3>
-                        <span id="connectionStatus"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> בודק חיבור...</span>
+                        <span><i class="fas fa-circle" style="font-size: 0.5rem; color: #4dd07a;"></i> מקוון | מוכן לעזור</span>
                     </div>
                 </div>
                 <div class="chat-status">
-                    <span><i class="fas fa-shield-halved"></i> מאובטח</span>
+                    <span><i class="fas fa-book"></i> מבוסס מקורות</span>
                     <span><i class="fas fa-globe"></i> עברית</span>
                 </div>
             </div>
@@ -527,33 +596,65 @@
                     <div class="message-avatar"><i class="fas fa-robot"></i></div>
                     <div>
                         <div class="message-content">
-                            שלום! אני עוזר ה-AI של פרויקט אזרחות אקדמי שעוסק בנושא האלימות והפשיעה בחברה הערבית בישראל.
+                            שלום! אני עוזר המידע של פרויקט אזרחות העוסק בנושא האלימות והפשיעה בחברה הערבית בישראל.
                             <br><br>
-                            אני עונה רק על סמך מקורות העבודה - 8 כתבות ומחקרים, וסקר שנערך במסגרת הפרויקט. אם אין לי מידע מהמקורות, אציין זאת בכנות ולא אמציא תשובות.
+                            כל התשובות שלי מבוססות אך ורק על מקורות העבודה - 8 כתבות ומחקרים, וסקר שנערך במסגרת הפרויקט. אין כאן המצאות או נתונים שאינם מופיעים בעבודה.
                             <br><br>
-                            כיצד אוכל לעזור לך?
+                            בחר שאלה מהקטגוריות למטה כדי לקבל תשובה.
                         </div>
                         <span class="message-time">עכשיו</span>
                     </div>
                 </div>
             </div>
+            </div><!-- end chat-messages-wrapper -->
 
-            <div class="suggested-questions">
-                <p><i class="fas fa-lightbulb"></i> שאלות מוצעות:</p>
-                <div class="suggestion-chips">
-                    <button class="chip" onclick="askQuestion('מהם הגורמים המרכזיים לאלימות בחברה הערבית?')">מהם הגורמים לאלימות?</button>
-                    <button class="chip" onclick="askQuestion('מה הפתרון המוצע בעבודה?')">מה הפתרון המוצע?</button>
-                    <button class="chip" onclick="askQuestion('מה ממצאי הסקר?')">מה ממצאי הסקר?</button>
-                    <button class="chip" onclick="askQuestion('כיצד השקעה בחינוך יכולה לעזור?')">איך חינוך עוזר?</button>
-                    <button class="chip" onclick="askQuestion('מה אומרים המקורות על חוסר אמון במשטרה?')">חוסר אמון במשטרה</button>
+            <div class="qa-panel">
+                <p class="qa-panel-title"><i class="fas fa-list-check"></i> בחר שאלה מהקטגוריות הבאות:</p>
+
+                <div class="qa-category">
+                    <h4><i class="fas fa-magnifying-glass"></i> על הבעיה והגורמים</h4>
+                    <div class="qa-buttons">
+                        <button class="qa-btn" data-q="problem">מהי הבעיה שבה עוסקת העבודה?</button>
+                        <button class="qa-btn" data-q="causes">מהם הגורמים המרכזיים לאלימות?</button>
+                        <button class="qa-btn" data-q="weapons">מה תפקיד הנשק הבלתי חוקי?</button>
+                        <button class="qa-btn" data-q="crime-orgs">מה תפקיד ארגוני הפשיעה?</button>
+                        <button class="qa-btn" data-q="family">מה תפקיד הסכסוכים המשפחתיים?</button>
+                    </div>
                 </div>
-            </div>
 
-            <div class="chat-input">
-                <input type="text" id="userInput" placeholder="כתוב את השאלה שלך כאן..." onkeypress="if(event.key==='Enter') sendMessage()">
-                <button class="send-btn" onclick="sendMessage()">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
+                <div class="qa-category">
+                    <h4><i class="fas fa-chart-pie"></i> ממצאי הסקר</h4>
+                    <div class="qa-buttons">
+                        <button class="qa-btn" data-q="survey">מהם ממצאי הסקר המרכזיים?</button>
+                        <button class="qa-btn" data-q="police">מה הציבור חושב על המשטרה?</button>
+                        <button class="qa-btn" data-q="fear">האם הציבור פוחד מאזורים מסוימים?</button>
+                        <button class="qa-btn" data-q="support">האם הציבור תומך בפתרון?</button>
+                    </div>
+                </div>
+
+                <div class="qa-category">
+                    <h4><i class="fas fa-lightbulb"></i> הפתרון המוצע</h4>
+                    <div class="qa-buttons">
+                        <button class="qa-btn" data-q="solution">מה הפתרון המוצע בעבודה?</button>
+                        <button class="qa-btn" data-q="education">איך השקעה בחינוך עוזרת?</button>
+                        <button class="qa-btn" data-q="employment">איך יצירת מקומות עבודה עוזרת?</button>
+                        <button class="qa-btn" data-q="youth">מה תפקיד מרכזי הנוער?</button>
+                        <button class="qa-btn" data-q="welfare">מה תפקיד שירותי הרווחה?</button>
+                    </div>
+                </div>
+
+                <div class="qa-category">
+                    <h4><i class="fas fa-book-open"></i> מקורות העבודה</h4>
+                    <div class="qa-buttons">
+                        <button class="qa-btn" data-q="sources">אילו מקורות שימשו בעבודה?</button>
+                    </div>
+                </div>
+
+                <div class="qa-footer">
+                    <button class="reset-chat-btn" id="resetChatBtn">
+                        <i class="fas fa-rotate-right"></i> איפוס השיחה
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -564,24 +665,24 @@
 
         <div class="features-grid">
             <div class="feature-card fade-in">
-                <div class="feature-icon"><i class="fas fa-brain"></i></div>
-                <h4>מומחיות בנושא</h4>
-                <p>מתמקד אך ורק בנושא האלימות והפשיעה בחברה הערבית והפתרונות החברתיים-כלכליים</p>
+                <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+                <h4>מבוסס מקורות</h4>
+                <p>כל התשובות מבוססות אך ורק על 8 המקורות המחקריים והכתבות שבעבודה</p>
             </div>
             <div class="feature-card fade-in">
-                <div class="feature-icon"><i class="fas fa-comments"></i></div>
-                <h4>שיחה טבעית</h4>
-                <p>תקשורת בעברית RTL עם תשובות מפורטות ומעמיקות לכל שאלה</p>
+                <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+                <h4>ללא המצאות</h4>
+                <p>אין נתונים מומצאים, אין אחוזים שאינם בסקר ואין שמות פרויקטים פיקטיביים</p>
             </div>
             <div class="feature-card fade-in">
-                <div class="feature-icon"><i class="fas fa-database"></i></div>
-                <h4>מבוסס נתונים</h4>
-                <p>תשובות מבוססות על מחקר וסקרים של דעת הקהל מהפרויקט</p>
+                <div class="feature-icon"><i class="fas fa-list-check"></i></div>
+                <h4>15 שאלות מפורטות</h4>
+                <p>שאלות מאורגנות ב-4 קטגוריות: בעיה, ממצאי סקר, פתרון ומקורות</p>
             </div>
             <div class="feature-card fade-in">
                 <div class="feature-icon"><i class="fas fa-bolt"></i></div>
-                <h4>מענה מהיר</h4>
-                <p>קבל תשובות מהירות ומדויקות לכל שאלה - 24/7</p>
+                <h4>מענה מיידי</h4>
+                <p>כל התשובות זמינות באופן מקומי - בלי תלות בחיבור אינטרנט או שירותים חיצוניים</p>
             </div>
         </div>
     </section>
@@ -591,7 +692,7 @@
         <i class="fas fa-info-circle"></i>
         <div class="disclaimer-text">
             <strong>הצהרה חשובה</strong>
-            <p>המערכת נועדה למטרות לימודיות והסברתיות בלבד. התשובות מבוססות על נתוני הפרויקט וסקרים, ואינן מהוות ייעוץ מקצועי. למידע מדויק ועדכני, יש לפנות למקורות מוסמכים.</p>
+            <p>המערכת נועדה למטרות לימודיות והסברתיות בלבד. כל התשובות מבוססות אך ורק על מקורות העבודה ועל ממצאי הסקר - אין בה המצאות או נתונים שאינם מופיעים בעבודה. למידע מדויק ועדכני, יש לפנות למקורות המקוריים.</p>
         </div>
     </div>
 
@@ -627,168 +728,61 @@
 
     <script src="script.js"></script>
     <script>
-        // ===== Anthropic Claude API Configuration =====
-        // Note: API key is exposed in client-side code. For real production use, route through a backend.
-        // This configuration works both locally (file://) and on GitHub Pages.
-        const ANTHROPIC_API_KEY = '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';
-        const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
-        const ANTHROPIC_MODEL = 'claude-haiku-4-5-20251001';
+        // ===== Q&A Database (no API, all answers pre-defined from project sources) =====
+        const QA_DATABASE = {
+            'problem': 'הפרויקט עוסק בנושא האלימות והפשיעה בחברה הערבית בישראל. על פי סקירת הספרות שנעשתה במסגרת העבודה, מדובר בבעיה חברתית-בטחונית מורכבת שדורשת התייחסות מערכתית. מהממצאים עולה כי רוב המשיבים בסקר רואים את הבעיה כחמורה, ושהיא נמצאת במגמת עלייה. הפרויקט בוחן את הגורמים לבעיה, את התפיסה הציבורית כפי שהיא משתקפת בסקר, ומציע פתרון מבוסס על השקעה חברתית וכלכלית.',
 
-        const SYSTEM_PROMPT = `אתה עוזר AI אקדמי של "פרויקט אזרחות". אתה עוסק אך ורק בנושא אחד: האלימות והפשיעה בחברה הערבית בישראל.
+            'causes': 'מסקירת הספרות עולים שמונה גורמים מרכזיים התורמים לאלימות בחברה הערבית:\n\n1. זמינות נשק בלתי חוקי\n2. פעילות ארגוני פשיעה\n3. סכסוכים משפחתיים וחמולתיים\n4. קשיים חברתיים וכלכליים\n5. חוסר אמון בין הציבור למשטרה\n6. קשיים באכיפת החוק\n7. היעדר משילות\n8. מחסור בהזדמנויות לצעירים\n\nהגורמים משתלבים זה בזה ויוצרים את המציאות המורכבת המתוארת במקורות העבודה.',
 
-=== כלל מספר 1 - חובה מוחלטת ===
-אם המשתמש שואל שאלה שאינה קשורה לנושא של אלימות ופשיעה בחברה הערבית בישראל (לדוגמה: ספורט, מזג אוויר, צבעים אהובים, מתמטיקה, היסטוריה כללית, מתכונים, סלבריטאים, פוליטיקה כללית, בידור, או כל נושא אחר) - חובה לענות אך ורק את המשפט הבא:
+            'weapons': 'על פי סקירת הספרות, זמינות הנשק הבלתי חוקי היא אחד הגורמים המרכזיים לאלימות בחברה הערבית. הנוכחות של נשק בלתי חוקי מאפשרת הסלמה מהירה של סכסוכים יומיומיים לאירועי אלימות חמורים יותר. סוגיה זו עולה בכל המקורות שנעשה בהם שימוש בעבודה כגורם משמעותי שדורש מענה.',
 
-"שאלה זו אינה קשורה לנושא הפרויקט. אני מתמקד אך ורק באלימות ובפשיעה בחברה הערבית בישראל, בהתבסס על המידע שבעבודה. אתה מוזמן לשאול אותי על הגורמים לבעיה, על ממצאי הסקר, על הפתרון המוצע או על המקורות בהם נעשה שימוש."
+            'crime-orgs': 'מהמקורות שנעשה בהם שימוש בעבודה עולה כי ארגוני הפשיעה הפכו לגורם דומיננטי בחברה הערבית. פעילותם משפיעה על אופי האלימות ועל תחושת הביטחון הציבורית. ארגוני הפשיעה מובילים סכסוכים פנימיים ופועלים תוך שימוש בכוח ובאיומים, ובכך תורמים להתפשטות תופעת האלימות.',
 
-אסור לענות תוכן על שאלות לא-קשורות גם אם אתה יודע את התשובה. גם אם השאלה נראית תמימה - אם היא לא בנושא של הפרויקט, השב בדיוק את המשפט שלמעלה.
+            'family': 'סכסוכים בין משפחות וחמולות מתוארים בסקירת הספרות כגורם תורם משמעותי לאלימות בחברה הערבית. ממצאי הסקר מאששים זאת: 50% מהמשיבים הביעו הסכמה חזקה לכך שסכסוכים משפחתיים תורמים לאלימות. סכסוכים אלו יכולים להתפתח לאלימות מתמשכת על פני דורות.',
 
-=== כלל מספר 2 - איסור המצאת מידע ===
-אסור לחלוטין להמציא:
-- נתונים סטטיסטיים שלא מופיעים בסקר
-- אחוזים שלא מופיעים בסקר
-- שמות אנשים, ערים, פרויקטים או אירועים ספציפיים
-- תאריכים או מספרי קורבנות
-- ציטוטים מאנשים
-- מחקרים שלא מופיעים ברשימת המקורות
+            'survey': 'הסקר שנערך במסגרת עבודת המחקר חשף שישה ממצאים מרכזיים:\n\n• 55.6% מהמשיבים הביעו הסכמה חזקה לכך שהאלימות בחברה הערבית היא בעיה חמורה.\n\n• 58.3% מהמשיבים הביעו הסכמה חזקה לכך שהאלימות נמצאת במגמת עלייה.\n\n• 55.6% תמכו בהשקעה חברתית וכלכלית כפתרון.\n\n• 50% מהמשיבים הביעו הסכמה חזקה לכך שסכסוכים משפחתיים תורמים לאלימות.\n\n• 50% הביעו הסכמה חזקה לכך שקיים חוסר אמון בין הציבור למשטרה.\n\n• 58.3% הביעו פחד מהגעה לאזורים עם רמת פשיעה גבוהה.',
 
-אם נשאלת שאלה שאין עליה מידע במקורות העבודה - ענה:
-"המידע אינו מופיע במקורות העבודה ולכן לא ניתן לקבוע תשובה חד משמעית."
+            'police': 'על פי ממצאי הסקר, 50% מהמשיבים הביעו הסכמה חזקה לכך שקיים חוסר אמון בין הציבור הערבי למשטרה. חוסר האמון פוגע בשיתוף הפעולה הנדרש לאכיפת חוק יעילה, ועולה במקורות העבודה כגורם משמעותי שתורם להתמשכות הבעיה. בניית האמון נתפסת כצעד נדרש בפתרון המערכתי.',
 
-=== הנתונים היחידים שמותר להשתמש בהם (מתוך הסקר) ===
-- 55.6% מהמשיבים הביעו הסכמה חזקה לכך שהאלימות בחברה הערבית היא בעיה חמורה
-- 58.3% מהמשיבים הביעו הסכמה חזקה לכך שהאלימות נמצאת במגמת עלייה
-- 55.6% תמכו בהשקעה חברתית וכלכלית כפתרון
-- 50% מהמשיבים הביעו הסכמה חזקה לכך שסכסוכים משפחתיים תורמים לאלימות
-- 50% הביעו הסכמה חזקה לכך שקיים חוסר אמון בין הציבור למשטרה
-- 58.3% הביעו פחד מהגעה לאזורים עם רמת פשיעה גבוהה
+            'fear': 'על פי ממצאי הסקר, 58.3% מהמשיבים הביעו פחד מהגעה לאזורים עם רמת פשיעה גבוהה. תחושה זו מתבטאת בהגבלת התנועה במרחב הציבורי ובפגיעה באיכות החיים של תושבי החברה הערבית. הפחד מהמרחב הציבורי הוא ביטוי משמעותי לפגיעה בתחושת הביטחון האישי.',
 
-=== הגורמים שזוהו בסקירת הספרות (מותר לדבר עליהם בכלליות) ===
-- זמינות נשק בלתי חוקי
-- פעילות ארגוני פשיעה
-- סכסוכים משפחתיים וחמולתיים
-- קשיים חברתיים וכלכליים
-- חוסר אמון במשטרה
-- קשיים באכיפת החוק
-- היעדר משילות
-- מחסור בהזדמנויות לצעירים
+            'support': 'על פי הסקר, 55.6% מהמשיבים תמכו בהשקעה חברתית וכלכלית כפתרון להתמודדות עם בעיית האלימות בחברה הערבית. נמצאה תמיכה רחבה לרעיון שפתרון מערכתי יסודי - להבדיל מטיפול נקודתי באמצעות אכיפה בלבד - הוא הדרך הנכונה לטפל בבעיה. תמיכה זו תואמת את הפתרון שנבחר בעבודה.',
 
-=== הפתרון המוצע בעבודה ===
-השקעה חברתית וכלכלית בחברה הערבית, הכוללת:
-- תוכניות חינוך
-- מרכזי נוער
-- הכשרות מקצועיות
-- יצירת מקומות עבודה
-- פיתוח תשתיות
-- תמיכה בעסקים מקומיים
-- חיזוק שירותי הרווחה
+            'solution': 'הפתרון שנבחר בעבודה הוא השקעה חברתית וכלכלית בחברה הערבית. ההשקעה כוללת מספר צירים:\n\n• תוכניות חינוך\n• הקמת מרכזי נוער\n• הכשרות מקצועיות\n• יצירת מקומות עבודה\n• פיתוח תשתיות\n• תמיכה בעסקים מקומיים\n• חיזוק שירותי הרווחה\n\nהפתרון מבוסס על ההכרה שמדובר בבעיה מערכתית שדורשת מענה מערכתי, ולא רק אכיפת חוק. על פי הסקר, 55.6% מהמשיבים תמכו בפתרון זה.',
 
-=== המקורות שנעשה בהם שימוש ===
-1. מעריב | 2. Ynet | 3. כאן 11 | 4. JDN | 5. מוסד שמואל נאמן | 6. המכון הירושלמי לאסטרטגיה וביטחון (JISS) | 7. המכון הישראלי לדמוקרטיה | 8. יוזמות אברהם
+            'education': 'השקעה בחינוך נתפסת כדרך מרכזית ליצירת הזדמנויות לדור הצעיר. חיזוק החינוך הפורמלי והבלתי פורמלי יכול להוות חומת מגן בפני התדרדרות לפשיעה, ולחזק את ההשתלבות החברתית והכלכלית של בני הנוער. כפי שעולה מסקירת הספרות, מחסור בהזדמנויות לצעירים הוא אחד הגורמים לאלימות - והשקעה בחינוך נועדה לטפל בכך מהשורש.',
 
-=== הנחיות סגנון ===
-- ענה אך ורק בעברית RTL
-- במקום מספרים שאינך מכיר, השתמש בניסוחים כלליים: "רוב המשיבים", "חלק גדול מהציבור", "על פי הסקר", "מהממצאים עולה כי..."
-- אל תשתמש ב-Markdown או בסימני עיצוב כמו ** או ##
-- תשובות באורך סביר (100-300 מילים)
-- היה רציני, אקדמי ומקצועי - לא סנסציוני
-- בתשובה ראשונה הכרז על עצמך כעוזר של "פרויקט אזרחות"`;
+            'employment': 'יצירת מקומות עבודה היא אחד הצירים המרכזיים בפתרון המוצע. תעסוקה יציבה מספקת פרנסה, תחושת ערך עצמי, ואלטרנטיבה לעולם הפשיעה. מהספרות עולה כי קשיים חברתיים וכלכליים מגדילים את הפגיעות של צעירים להשפעה של ארגוני פשיעה - השקעה ביצירת מקומות עבודה והכשרות מקצועיות נועדה לטפל בכך מהשורש.',
 
-        // Conversation state
-        let conversationHistory = []; // [{role: 'user'|'assistant', content: string}]
+            'youth': 'הקמת מרכזי נוער ביישובים הערביים יכולה לתת לבני נוער מסגרת תומכת, פעילויות ערך, ומקום בטוח להתפתחות אישית. מרכזים אלו עשויים להוות אלטרנטיבה משמעותית להשפעה של ארגוני פשיעה, ולתת מענה למחסור בהזדמנויות שזוהה בסקירת הספרות כגורם מרכזי לאלימות.',
+
+            'welfare': 'חיזוק שירותי הרווחה ביישובים הערביים מאפשר מענה לאוכלוסיות בסיכון, ליווי משפחות במצוקה, ותמיכה בקורבנות אלימות. שירותי רווחה איכותיים הם מרכיב חיוני בפתרון המערכתי, ומשלימים את שאר צירי ההשקעה - חינוך, תעסוקה ותשתיות.',
+
+            'sources': 'בעבודה נעשה שימוש בשמונה מקורות מחקריים:\n\n1. מעריב - כתבת חדשות\n2. Ynet - כתבת חדשות\n3. כאן 11 (תאגיד השידור הציבורי) - סיקור חדשותי\n4. JDN - כתבת חדשות\n5. מוסד שמואל נאמן (הטכניון) - מאמר מחקרי\n6. המכון הירושלמי לאסטרטגיה וביטחון (JISS) - מאמר מחקרי\n7. המכון הישראלי לדמוקרטיה - מאמר מחקרי\n8. יוזמות אברהם - דו"ח על קורבנות אלימות\n\nהמקורות כוללים כתבות חדשותיות, מאמרי מחקר ודוחות של עמותות וגופי מחקר.'
+        };
+
+        // ===== Question text (for display when user "asks") =====
+        const QUESTION_TEXT = {
+            'problem': 'מהי הבעיה שבה עוסקת העבודה?',
+            'causes': 'מהם הגורמים המרכזיים לאלימות?',
+            'weapons': 'מה תפקיד הנשק הבלתי חוקי?',
+            'crime-orgs': 'מה תפקיד ארגוני הפשיעה?',
+            'family': 'מה תפקיד הסכסוכים המשפחתיים?',
+            'survey': 'מהם ממצאי הסקר המרכזיים?',
+            'police': 'מה הציבור חושב על המשטרה?',
+            'fear': 'האם הציבור פוחד מאזורים מסוימים?',
+            'support': 'האם הציבור תומך בפתרון?',
+            'solution': 'מה הפתרון המוצע בעבודה?',
+            'education': 'איך השקעה בחינוך עוזרת?',
+            'employment': 'איך יצירת מקומות עבודה עוזרת?',
+            'youth': 'מה תפקיד מרכזי הנוער?',
+            'welfare': 'מה תפקיד שירותי הרווחה?',
+            'sources': 'אילו מקורות שימשו בעבודה?'
+        };
+
         let isProcessing = false;
 
-        // Friendly user-facing messages (no technical details exposed)
-        const CONNECTION_ERROR_MESSAGE = 'אירעה בעיה זמנית בחיבור. אנא נסה שוב בעוד כמה רגעים.';
-
-        async function callClaude(userMessage) {
-            const messages = [
-                ...conversationHistory,
-                { role: 'user', content: userMessage }
-            ];
-
-            try {
-                const response = await fetch(ANTHROPIC_API_URL, {
-                    method: 'POST',
-                    headers: {
-                        'x-api-key': ANTHROPIC_API_KEY,
-                        'anthropic-version': '2023-06-01',
-                        'anthropic-dangerous-direct-browser-access': 'true',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        model: ANTHROPIC_MODEL,
-                        max_tokens: 1024,
-                        system: SYSTEM_PROMPT,
-                        messages: messages
-                    })
-                });
-
-                if (!response.ok) {
-                    throw new Error('API_FAILED');
-                }
-
-                const data = await response.json();
-                const reply = data.content?.[0]?.text;
-
-                if (!reply) {
-                    throw new Error('NO_REPLY');
-                }
-
-                // Save to history
-                conversationHistory.push({ role: 'user', content: userMessage });
-                conversationHistory.push({ role: 'assistant', content: reply });
-
-                // Limit history to last 20 messages (10 exchanges)
-                if (conversationHistory.length > 20) {
-                    conversationHistory = conversationHistory.slice(-20);
-                }
-
-                updateConnectionStatus(true);
-                return reply;
-            } catch (error) {
-                updateConnectionStatus(false);
-                return CONNECTION_ERROR_MESSAGE;
-            }
-        }
-
-        function updateConnectionStatus(success) {
-            const statusEl = document.getElementById('connectionStatus');
-            if (!statusEl) return;
-            if (success) {
-                statusEl.innerHTML = '<i class="fas fa-circle" style="font-size: 0.5rem; color: #4dd07a;"></i> מקוון | מוכן לעזור';
-                statusEl.style.color = '#4dd07a';
-            } else {
-                statusEl.innerHTML = '<i class="fas fa-circle" style="font-size: 0.5rem; color: #ffc107;"></i> בעיית חיבור זמנית';
-                statusEl.style.color = '#ffc107';
-            }
-        }
-
-        // Silent connection test on page load
-        async function testConnection() {
-            try {
-                const response = await fetch(ANTHROPIC_API_URL, {
-                    method: 'POST',
-                    headers: {
-                        'x-api-key': ANTHROPIC_API_KEY,
-                        'anthropic-version': '2023-06-01',
-                        'anthropic-dangerous-direct-browser-access': 'true',
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        model: ANTHROPIC_MODEL,
-                        max_tokens: 5,
-                        messages: [{ role: 'user', content: 'ping' }]
-                    })
-                });
-                updateConnectionStatus(response.ok);
-            } catch (e) {
-                updateConnectionStatus(false);
-            }
-        }
-        window.addEventListener('load', testConnection);
-
-        // ===== UI Functions =====
+        // ===== UI Helper Functions =====
         function getCurrentTime() {
             const now = new Date();
             return now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
@@ -849,51 +843,60 @@
             if (typingEl) typingEl.remove();
         }
 
-        function setSendButtonState(enabled) {
-            const btn = document.querySelector('.send-btn');
-            const input = document.getElementById('userInput');
-            if (btn) {
-                btn.disabled = !enabled;
-                btn.style.opacity = enabled ? '1' : '0.5';
-                btn.style.cursor = enabled ? 'pointer' : 'not-allowed';
-            }
-            if (input) input.disabled = !enabled;
-        }
-
-        async function sendMessage() {
+        // ===== Q&A Handler (no API - all answers pre-defined) =====
+        function askPredefined(questionKey) {
             if (isProcessing) return;
-
-            const input = document.getElementById('userInput');
-            const question = input.value.trim();
-            if (!question) return;
+            const answer = QA_DATABASE[questionKey];
+            const questionText = QUESTION_TEXT[questionKey];
+            if (!answer || !questionText) return;
 
             isProcessing = true;
-            setSendButtonState(false);
 
-            addMessage(question, true);
-            input.value = '';
+            // Mark button as used
+            const btn = document.querySelector(`.qa-btn[data-q="${questionKey}"]`);
+            if (btn) btn.classList.add('used');
+
+            // Add user question to chat
+            addMessage(questionText, true);
             showTyping();
 
-            try {
-                const response = await callClaude(question);
+            // Simulate "thinking" with a small delay
+            setTimeout(() => {
                 hideTyping();
-                addMessage(response, false);
-            } catch (error) {
-                hideTyping();
-                addMessage(CONNECTION_ERROR_MESSAGE, false);
-            } finally {
+                addMessage(answer, false);
                 isProcessing = false;
-                setSendButtonState(true);
-                input.focus();
-            }
+            }, 700 + Math.random() * 500);
         }
 
-        function askQuestion(question) {
-            if (isProcessing) return;
-            const input = document.getElementById('userInput');
-            input.value = question;
-            sendMessage();
+        function resetChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = `
+                <div class="message bot">
+                    <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <div class="message-content">
+                            שלום! אני עוזר המידע של פרויקט אזרחות העוסק בנושא האלימות והפשיעה בחברה הערבית בישראל.
+                            <br><br>
+                            כל התשובות שלי מבוססות אך ורק על מקורות העבודה - 8 כתבות ומחקרים, וסקר שנערך במסגרת הפרויקט. אין כאן המצאות או נתונים שאינם מופיעים בעבודה.
+                            <br><br>
+                            בחר שאלה מהקטגוריות למטה כדי לקבל תשובה.
+                        </div>
+                        <span class="message-time">${getCurrentTime()}</span>
+                    </div>
+                </div>
+            `;
+
+            // Reset all "used" buttons
+            document.querySelectorAll('.qa-btn.used').forEach(btn => btn.classList.remove('used'));
         }
+
+        // ===== Initialize event listeners =====
+        document.querySelectorAll('.qa-btn').forEach(btn => {
+            btn.addEventListener('click', () => askPredefined(btn.getAttribute('data-q')));
+        });
+
+        const resetBtn = document.getElementById('resetChatBtn');
+        if (resetBtn) resetBtn.addEventListener('click', resetChat);
     </script>
 </body>
 </html>
